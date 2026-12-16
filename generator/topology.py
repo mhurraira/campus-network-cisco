@@ -194,7 +194,10 @@ def cfg_switch(t, name):
                 o += "interface range FastEthernet0/%d - %d\n" % (r[0], r[-1])
             else:
                 o += "interface FastEthernet0/%d\n" % r[0]
-            o += " switchport mode access\n switchport access vlan %d\n spanning-tree portfast\nexit\n" % v
+            if v == 50 and l3:
+                o += " switchport mode access\n switchport access vlan 1\n switchport voice vlan 50\n spanning-tree portfast\nexit\n"
+            else:
+                o += " switchport mode access\n switchport access vlan %d\n spanning-tree portfast\nexit\n" % v
     if s["role"] == "core":
         for v in VLANS:
             if v == 50:

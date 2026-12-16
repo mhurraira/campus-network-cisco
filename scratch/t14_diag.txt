@@ -1,0 +1,14 @@
+=== F1-DIST Vlan99 ===
+show ip interface Vlan99 | include line protocol|Internet address
+Vlan99 is up, line protocol is up
+  Internet address is 10.10.99.3/24
+F1-DIST#
+=== F2-DIST Vlan99 ===
+show ip interface Vlan99 | include line protocol|Internet address
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+=== F1-CLS-SW Vlan99 ===
+show ip interface Vlan99 | include line protocol|Internet address
+Vlan99 is up, line protocol is up
+  Internet address is 10.10.99.31/24
+F1-CLS-SW#

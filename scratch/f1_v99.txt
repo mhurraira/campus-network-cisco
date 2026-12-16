@@ -1,0 +1,59 @@
+=== CORE-MLS STP VLAN 99 ===
+show spanning-tree vlan 99
+VLAN0099
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32867
+             Address     0001.4200.0064
+             Cost        4
+             Port        26(GigabitEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32867  (priority 32768 sys-id-ext 99)
+             Address     0002.1779.51BE
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/2            Root FWD 4         128.26   P2p
+Gi0/1            Desg FWD 4         128.25   P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+
+CORE-MLS#
+=== F1-DIST STP VLAN 99 ===
+show spanning-tree vlan 99
+VLAN0099
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32867
+             Address     0001.4200.0064
+             Cost        8
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32867  (priority 32768 sys-id-ext 99)
+             Address     0001.C762.4E52
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/12           Desg FWD 19        128.12   P2p
+Fa0/13           Desg FWD 19        128.13   P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Fa0/6            Desg FWD 19        128.6    P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+Fa0/5            Desg FWD 19        128.5    P2p
+Fa0/9            Desg FWD 19        128.9    P2p
+Fa0/7            Desg FWD 19        128.7    P2p
+Fa0/11           Desg FWD 19        128.11   P2p
+Fa0/8            Desg FWD 19        128.8    P2p
+Fa0/10           Desg FWD 19        128.10   P2p
+
+F1-DIST#
+=== F1-DIST show ip route / default-gw ===
+show running-config | include default-gateway|ip routing
+ip default-gateway 10.10.99.1
+F1-DIST#

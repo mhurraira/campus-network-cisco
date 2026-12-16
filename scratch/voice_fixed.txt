@@ -1,0 +1,35 @@
+=== GF-VOC-SW1 STP VLAN 1 (check no BKN) ===
+show spanning-tree vlan 1
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.4200.0064
+             Cost        42
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0005.5E50.8409
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi0/1            Root FWD 19        128.25   P2p
+
+GF-VOC-SW1#
+=== R-EDGE VOICE POOL ===
+show ip dhcp pool VOICE
+Pool VOICE :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 14
+ Excluded addresses             : 16
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.50.1           10.10.50.1       - 10.10.50.254      14   / 16    / 254
+R-EDGE#
+PHONES_VLAN1_IP_OK=0/29 BAD=29 GF-CONF1-TEL:0.0.0.0, GF-CONF2-TEL:0.0.0.0, GF-DEAN1-TEL:0.0.0.0, GF-DEAN2-TEL:0.0.0.0, GF-DEAN3-TEL:0.0.0.0, GF-MEET1-TEL:0.0.0.0, GF-MEET2-TEL:0.0.0.0, GF-HOD-TEL:0.0.0.0, GF-DIR-TEL:0.0.0.0, GF-FAC01-TEL:0.0.0.0

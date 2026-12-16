@@ -1,0 +1,2 @@
+configureIosDevice("GF-VOC-SW1", "enable\nconfigure terminal\ninterface range FastEthernet0/1 - 15\nswitchport mode access\nswitchport access vlan 1\nswitchport voice vlan 50\nspanning-tree portfast\nexit\nend\nwrite memory");
+configureIosDevice("GF-VOC-SW2", "enable\nconfigure terminal\ninterface range FastEthernet0/1 - 14\nswitchport mode access\nswitchport access vlan 1\nswitchport voice vlan 50\nspanning-tree portfast\nexit\nend\nwrite memory");

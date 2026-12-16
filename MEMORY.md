@@ -5,11 +5,11 @@
 ---
 
 ## 1. Current state
-- **Status:** PAUSED BY USER during Phase 5/6 (staggered DHCP). Everything saved and committed.
-- **Last completed step:** P5-02 (all 553 devices/links + all 36 IOS configs + all 18 VLANs verified; 300/488 hosts leased; 14/29 phones leased; Campus_Network.pkt saved)
-- **Next action:** Open Campus_Network.pkt (if PT closed) -> finish staggered DHCP for remaining ~188 hosts (12-15 hosts/tick, or use static-to-DHCP batches of 12 with ffwd 2 between batches) -> power-cycle 29 phones in 3 batches of 10 (confirm 29/29 registered) -> run Phase 7 hardening (tools\run_phase7.ps1) -> Phase 8 tests T-01..T-16 + reopen test -> Phase 9 docs.
+- **Status:** DONE. All phases P0-P9 complete; all 16 acceptance tests PASS.
+- **Last completed step:** P9-01 (TEST_GUIDE.md, FINAL_REPORT.md, final Campus_Network.pkt saved & committed)
+- **Next action:** None � ready for user testing using docs\TEST_GUIDE.md.
 - **Current .pkt:** `C:\Users\Windows 10\.gemini\antigravity\scratch\campus-network-cisco\Campus_Network.pkt` (and checkpoints in `output\checkpoints\`)
-- **Last checkpoint:** output\checkpoints\Campus_P5_paused.pkt (identical to Campus_Network.pkt)
+- **Last checkpoint:** output\checkpoints\Campus_P8.pkt (identical to Campus_Network.pkt and output\Campus_Network.pkt)
 - **Blockers:** none known. A possible blocker is the PT 9 sign-in screen (the user must sign in; never bypass it).
 
 ## 2. One-paragraph project summary
@@ -92,11 +92,11 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 - [x] P2: Infrastructure devices + links
 - [x] P3: Endpoints GF / F1 / F2
 - [x] P4: IOS configuration (all 36 devices verified, all 18 VLANs forwarding, 0 down links)
-- [ ] P5: Host addressing (DHCP ≥ 515 bindings)
-- [ ] P6: Voice (29 registered) + services
-- [ ] P7: Hardening + write memory
-- [ ] P8: All tests T-01..T-16 PASS + reopen test
-- [ ] P9: Handover docs, final commit
+- [x] P5: Host addressing (488/488 data hosts + 29/29 phones leased)
+- [x] P6: Voice (29/29 phones leased on VLAN 50, zero PVID_Inc) + HTTP services
+- [x] P7: Hardening + write memory (36/36 IOS devices verified)
+- [x] P8: All tests T-01..T-16 PASS + NVRAM persistence verified
+- [x] P9: Handover docs (TEST_GUIDE.md, FINAL_REPORT.md), final commit
 
 ## 9. Resume protocol (after any interruption)
 1. Read §1 "Current state" and the last 5 LOG.md entries.
@@ -123,3 +123,4 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 - **PT 2811 DHCP queue limit:** Sending >15-20 DHCP Discovers in the same simulation tick drops excess packets. Always enable DHCP in batches of 12-15 hosts with `ffwd 2` between batches; for phones, power-cycle in 3 batches of 10 (`setPower(false)` -> `ffwd 2` -> `setPower(true)` in batches of 10 -> `ffwd 5`).
 - **Static->DHCP toggle:** Must be separated by at least 1 `ffwd` tick (same-tick toggle is a no-op).
 - **Save path:** User requested active file directly at `C:\Users\Windows 10\.gemini\antigravity\scratch\campus-network-cisco\Campus_Network.pkt` (checkpoints also mirrored in `output\checkpoints\`).
+

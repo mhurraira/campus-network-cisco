@@ -1,0 +1,42 @@
+=== GF-VOC-SW1 show int status / ip int brief ===
+show mac address-table vlan 50
+                                  ^
+% Invalid input detected at '^' marker.
+	
+GF-VOC-SW1#
+=== GF-VOC-SW2 show mac ===
+show mac address-table vlan 50
+                                  ^
+% Invalid input detected at '^' marker.
+	
+GF-VOC-SW2#
+=== GF-DIST show mac vlan 50 ===
+show mac address-table vlan 50
+                               ^
+% Invalid input detected at '^' marker.
+	
+GF-DIST#
+=== GF-VOC-SW1 Fa0/1 link & phone ===
+GF-CONF1-TEL (SW1) power=true portUp=true
+GF-FAC07-TEL (SW2) power=true portUp=true
+=== R-EDGE show arp ===
+show arp
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.10.50.1              -   0001.4329.5202  ARPA   FastEthernet0/1
+Internet  10.10.50.21             19  0002.17B2.342D  ARPA   FastEthernet0/1
+Internet  10.10.50.22             19  0006.2A56.C10B  ARPA   FastEthernet0/1
+Internet  10.10.50.23             18  00E0.8F35.8243  ARPA   FastEthernet0/1
+Internet  10.10.50.24             19  000A.41B0.C2D1  ARPA   FastEthernet0/1
+Internet  10.10.50.25             18  000B.BE17.D23C  ARPA   FastEthernet0/1
+Internet  10.10.50.26             19  0001.9651.5780  ARPA   FastEthernet0/1
+Internet  10.10.50.27             19  0060.4773.423A  ARPA   FastEthernet0/1
+Internet  10.10.50.28             18  00E0.8FD6.A0A5  ARPA   FastEthernet0/1
+Internet  10.10.50.29             18  0090.2BE1.665E  ARPA   FastEthernet0/1
+Internet  10.10.50.30             18  0030.A325.2DEA  ARPA   FastEthernet0/1
+Internet  10.10.50.31             18  0060.4724.3880  ARPA   FastEthernet0/1
+Internet  10.10.50.32             19  000D.BD57.3D85  ARPA   FastEthernet0/1
+Internet  10.10.50.33             18  00E0.F96A.3892  ARPA   FastEthernet0/1
+Internet  10.10.50.34             19  0060.5C99.85DB  ARPA   FastEthernet0/1
+Internet  10.10.255.1             -   0001.4329.5201  ARPA   FastEthernet0/0
+Internet  10.10.255.2             21  0060.2F16.B301  ARPA   FastEthernet0/0
+R-EDGE#

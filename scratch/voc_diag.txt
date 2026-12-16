@@ -1,0 +1,71 @@
+=== GF-VOC-SW1 trunk ===
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      1-1005
+
+Port        Vlans allowed and active in management domain
+Gig0/1      1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+
+GF-VOC-SW1#
+=== GF-VOC-SW2 trunk ===
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      1-1005
+
+Port        Vlans allowed and active in management domain
+Gig0/1      1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      1,50
+
+GF-VOC-SW2#
+=== GF-VOC-SW1 vlan 50 ===
+show vlan id 50
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+50   VOICE                            active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+50   enet  100050     1500  -      -      -        -    -        0      0
+
+GF-VOC-SW1#
+=== GF-VOC-SW2 vlan 50 ===
+show vlan id 50
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+50   VOICE                            active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+50   enet  100050     1500  -      -      -        -    -        0      0
+
+GF-VOC-SW2#
+=== GF-DIST Fa0/4 and Fa0/5 ===
+show running-config interface FastEthernet0/4
+                            ^
+% Invalid input detected at '^' marker.
+	
+GF-DIST#
+show running-config interface FastEthernet0/5
+                            ^
+% Invalid input detected at '^' marker.
+	
+GF-DIST#

@@ -1,0 +1,85 @@
+=== GF-VOC-SW1 show spanning-tree vlan 1 ===
+show spanning-tree vlan 1
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.4200.0064
+             Cost        42
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0005.5E50.8409
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/5            Desg FWD 19        128.5    P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+Fa0/7            Desg FWD 19        128.7    P2p
+Fa0/8            Desg FWD 19        128.8    P2p
+Fa0/9            Desg FWD 19        128.9    P2p
+Fa0/6            Desg FWD 19        128.6    P2p
+Fa0/12           Desg FWD 19        128.12   P2p
+Fa0/11           Desg FWD 19        128.11   P2p
+Fa0/13           Desg FWD 19        128.13   P2p
+Fa0/10           Desg FWD 19        128.10   P2p
+Fa0/14           Desg FWD 19        128.14   P2p
+Fa0/15           Desg FWD 19        128.15   P2p
+Gi0/1            Root FWD 19        128.25   P2p
+
+GF-VOC-SW1#
+=== GF-VOC-SW1 show spanning-tree vlan 50 ===
+show spanning-tree vlan 50
+VLAN0050
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32818
+             Address     0001.4200.0064
+             Cost        42
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0005.5E50.8409
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/5            Desg FWD 19        128.5    P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+Fa0/7            Desg FWD 19        128.7    P2p
+Fa0/8            Desg FWD 19        128.8    P2p
+Fa0/9            Desg FWD 19        128.9    P2p
+Fa0/6            Desg FWD 19        128.6    P2p
+Fa0/12           Desg FWD 19        128.12   P2p
+Fa0/11           Desg FWD 19        128.11   P2p
+Fa0/13           Desg FWD 19        128.13   P2p
+Fa0/10           Desg FWD 19        128.10   P2p
+Fa0/14           Desg FWD 19        128.14   P2p
+Fa0/15           Desg FWD 19        128.15   P2p
+Gi0/1            Root FWD 19        128.25   P2p
+
+GF-VOC-SW1#
+=== R-EDGE VOICE POOL ===
+show ip dhcp pool VOICE
+Pool VOICE :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 29
+ Excluded addresses             : 16
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.50.1           10.10.50.1       - 10.10.50.254      29   / 16    / 254
+R-EDGE#
+PHONES_VLAN1_IP_OK=0/29

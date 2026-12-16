@@ -1,0 +1,10 @@
+R-EDGE: startup_host=false startup_secret=true
+CORE-MLS: startup_host=false startup_secret=true
+GF-DIST: startup_host=false startup_secret=true
+GF-VOC-SW1: startup_host=false startup_secret=true
+GF-VOC-SW2: startup_host=false startup_secret=true
+F1-DIST: startup_host=false startup_secret=true
+F2-DIST: startup_host=false startup_secret=true
+F1-CLS-SW: startup_host=false startup_secret=true
+F2-RL2-SW: startup_host=false startup_secret=true
+T-15 NVRAM_STARTUP_PERSISTENCE: 0/9 -> CHECK

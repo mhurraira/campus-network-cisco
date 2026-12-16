@@ -1,0 +1,87 @@
+=== GF-DIST show interfaces trunk ===
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/1       on           802.1q         trunking      1
+Fa0/2       on           802.1q         trunking      1
+Fa0/3       on           802.1q         trunking      1
+Fa0/4       on           802.1q         trunking      1
+Fa0/5       on           802.1q         trunking      1
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Fa0/1       1-1005
+Fa0/2       1-1005
+Fa0/3       1-1005
+Fa0/4       1-1005
+Fa0/5       1-1005
+Gig0/1      1-1005
+
+Port        Vlans allowed and active in management domain
+Fa0/1       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/2       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/3       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/4       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/5       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+ --More-- 
+=== GF-DIST show spanning-tree vlan 50 ===
+show spanning-tree vlan 50
+VLAN0050
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32818
+             Address     0001.4200.0064
+             Cost        23
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     00D0.BC78.4B48
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+Fa0/5            Desg FWD 19        128.5    P2p
+Gi0/1            Root FWD 19        128.25   P2p
+
+GF-DIST#
+=== GF-VOC-SW1 show spanning-tree vlan 50 ===
+show spanning-tree vlan 50
+VLAN0050
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32818
+             Address     0001.4200.0064
+             Cost        42
+             Port        25(GigabitEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0005.5E50.8409
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/3            Desg BKN*19        128.3    P2p *PVID_Inc
+Fa0/5            Desg BKN*19        128.5    P2p *PVID_Inc
+Fa0/2            Desg BKN*19        128.2    P2p *PVID_Inc
+Fa0/1            Desg BKN*19        128.1    P2p *PVID_Inc
+Fa0/4            Desg BKN*19        128.4    P2p *PVID_Inc
+Fa0/7            Desg BKN*19        128.7    P2p *PVID_Inc
+Fa0/8            Desg BKN*19        128.8    P2p *PVID_Inc
+Fa0/9            Desg BKN*19        128.9    P2p *PVID_Inc
+Fa0/6            Desg BKN*19        128.6    P2p *PVID_Inc
+Fa0/12           Desg BKN*19        128.12   P2p *PVID_Inc
+Fa0/11           Desg BKN*19        128.11   P2p *PVID_Inc
+Fa0/13           Desg BKN*19        128.13   P2p *PVID_Inc
+Fa0/10           Desg BKN*19        128.10   P2p *PVID_Inc
+Fa0/14           Desg BKN*19        128.14   P2p *PVID_Inc
+Fa0/15           Desg BKN*19        128.15   P2p *PVID_Inc
+Gi0/1            Root FWD 19        128.25   P2p
+
+GF-VOC-SW1#
+=== GF-FAC07-TEL (SW2) Vlan1 ip ===
+GF-FAC07-TEL Vlan1 ip=0.0.0.0 dhcp=true

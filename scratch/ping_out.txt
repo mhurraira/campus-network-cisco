@@ -1,0 +1,147 @@
+
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ping -n 2 10.10.110.21
+
+Pinging 10.10.110.21 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.10.110.21: bytes=32 time=10ms TTL=127
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 10ms, Maximum = 10ms, Average = 10ms
+
+C:\>ping -n 2 10.10.214.47
+
+Pinging 10.10.214.47 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.10.214.47: bytes=32 time=1ms TTL=127
+
+Ping statistics for 10.10.214.47:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 1ms, Maximum = 1ms, Average = 1ms
+
+C:\>ping -n 2 10.10.20.46
+
+Pinging 10.10.20.46 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.10.20.46: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.20.46:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>ping -n 2 10.10.90.10
+
+Pinging 10.10.90.10 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.10.90.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.90.10:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>ping -n 2 10.10.230.37
+
+Pinging 10.10.230.37 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.10.230.37: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.230.37:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>ping -n 2 10.10.30.21
+
+Pinging 10.10.30.21 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.10.30.21: bytes=32 time=1ms TTL=127
+
+Ping statistics for 10.10.30.21:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 1ms, Maximum = 1ms, Average = 1ms
+
+C:\>ping -n 2 10.10.99.2
+
+Pinging 10.10.99.2 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.99.2:
+    Packets: Sent = 2, Received = 0, Lost = 2 (100% loss),
+
+C:\>ping -n 2 10.10.99.4
+
+Pinging 10.10.99.4 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.99.4:
+    Packets: Sent = 2, Received = 0, Lost = 2 (100% loss),
+
+C:\>ping -n 2 10.10.99.53
+
+Pinging 10.10.99.53 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.99.53:
+    Packets: Sent = 2, Received = 0, Lost = 2 (100% loss),
+
+C:\>ping -n 4 10.10.110.21
+
+Pinging 10.10.110.21 with 32 bytes of data:
+
+Reply from 10.10.110.21: bytes=32 time=12ms TTL=127
+Reply from 10.10.110.21: bytes=32 time<1ms TTL=127
+Reply from 10.10.110.21: bytes=32 time<1ms TTL=127
+Reply from 10.10.110.21: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 12ms, Average = 3ms
+
+C:\>ping -n 4 10.10.99.3
+
+Pinging 10.10.99.3 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Reply from 10.10.99.3: bytes=32 time<1ms TTL=254
+Reply from 10.10.99.3: bytes=32 time<1ms TTL=254
+
+Ping statistics for 10.10.99.3:
+    Packets: Sent = 4, Received = 2, Lost = 2 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>ping -n 4 10.10.99.31
+
+Pinging 10.10.99.31 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Reply from 10.10.99.31: bytes=32 time<1ms TTL=254
+Reply from 10.10.99.31: bytes=32 time<1ms TTL=254
+
+Ping statistics for 10.10.99.31:
+    Packets: Sent = 4, Received = 2, Lost = 2 (50% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>

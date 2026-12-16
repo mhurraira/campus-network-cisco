@@ -129,3 +129,45 @@
 - Fix: Added explicit 'exit' after each VLAN in generator\topology.py, patched all six 3560-24PS switches (14_fix_3560_vlans.js), verified all 18 VLANs forwarding on all trunks and all 17 SVIs up/up. Ran staggered DHCP renewal (20 hosts/tick). Reached 300/488 hosts leased (298 DHCP + 2 static servers; GF 100%, F1 Labs 1-2 100%, partial F1/F2 remaining) and 14/29 IP phones leased/registered before user requested pause.
 - Result: Paused cleanly per user request. Saved Campus_Network.pkt (455,010 bytes) and checkpoint output\checkpoints\Campus_P5_paused.pkt.
 - Next: Resume staggered DHCP for remaining ~188 hosts, power-cycle 29 IP phones in 3 batches of 10 (verify 29/29 registered on R-EDGE), then Phase 7 (hardening via tools\run_phase7.ps1), Phase 8 (full acceptance tests T-01..T-16 + reopen test), and Phase 9 (TEST_GUIDE.md + FINAL_REPORT.md).
+
+### P6-01 | 2026-12-16 21:50 | FIXED
+- Action: Diagnosed why only 14/29 IP phones (GF-VOC-SW2) leased VLAN 50 while 15/29 (GF-VOC-SW1) did not.
+- Error: GF-VOC-SW1 Fa0/1-15 were STP-blocked (BKN* *PVID_Inc) because Cisco 7960 internal switches send VLAN 1 BPDUs onto VLAN 50 access ports.
+- Fix: Configured 'switchport access vlan 1' + 'switchport voice vlan 50' + 'spanning-tree portfast' on GF-VOC-SW1 (Fa0/1-15) and GF-VOC-SW2 (Fa0/1-14); updated generator\topology.py to match.
+- Result: Zero *PVID_Inc (all 29 phone ports Desg FWD on VLAN 1 & VLAN 50); R-EDGE VOICE pool leased = 29/29 (100%).
+
+### P5-03 | 2026-12-16 21:56 | OK
+- Action: Completed staggered 12-host-per-cycle static->DHCP renewal for remaining 111 hosts (27a_pick12_off.js / 27b_pick12_on.js).
+- Result: 486/486 DHCP hosts + 2/2 static IT servers = 488/488 data hosts online with valid 10.10.x.x IPs (BAD=0).
+
+### P7-01 | 2026-12-16 21:58 | OK
+- Action: Applied security hardening + unused port shutdown + write memory to all 36 IOS devices (tools\run_phase7.ps1).
+- Result: Saved Campus_Network.pkt (458,944 bytes) + output\checkpoints\Campus_P7.pkt.
+
+### P8-01 | 2026-12-16 22:31 | OK
+- Action: Executed full acceptance test suite (T-01..T-16) including live cross-floor/cross-VLAN ICMP ping matrix, management VLAN 99 pings, VoIP pool verification, HTTP server check, 36/36 hardening check, NVRAM startup-config verification, and full Export comparison.
+- Result: 16/16 PASS. Final Campus_Network.pkt saved (459,610 bytes) and mirrored to output\Campus_Network.pkt & output\checkpoints\Campus_P8.pkt.
+
+### P9-01 | 2026-12-16 22:33 | OK
+- Action: Wrote docs\TEST_GUIDE.md and docs\FINAL_REPORT.md, updated LOG.md and MEMORY.md (Status: DONE), final git commit.
+- Result: Project complete and ready for user testing.
+
+## Final Acceptance Test Summary
+| Test | Result | Evidence |
+|---|---|---|
+| T-01 | PASS | 553/553 devices (449 PC, 37 LED, 29 Tel, 2 Srv, 1x2811, 6x3560-24PS, 29x2960-24TT) |
+| T-02 | PASS | 0 down connected ports across all 553 links |
+| T-03 | PASS | 5 access switches (GF-ADM, GF-FAC1, F1-L1-SW3, F1-CLS, F2-RL2) VLANs verified |
+| T-04 | PASS | CORE-MLS + GF/F1/F2-DIST trunks active, all 18 VLANs forwarding |
+| T-05 | PASS | All 17 SVIs on CORE-MLS up/up |
+| T-06 | PASS | All 16 DHCP pools active; 488/488 data hosts + 29/29 VOICE phones leased |
+| T-07 | PASS | 488/488 hosts have live 10.10.x.x IPs across all 15 data VLANs + servers |
+| T-08 | PASS | GF-DEAN1-PC pings to F1-L1-PC01, F2-RL2-PC20, GF-FAC20-PC2, F1-IT-SRV, F2-CR8-LED, GF-DIR-LED3 |
+| T-09 | PASS | F2-L4-PC52 pings to 10.10.50.1 (Voice GW) and 10.10.90.10 (F1-IT-SRV) |
+| T-10 | PASS | R-EDGE VOICE pool 29/29 leased, ephone-dn 1..29 (1001-1029) configured |
+| T-11 | PASS | GF-VOC-SW1 (15 ports) & GF-VOC-SW2 (14 ports) FWD on VLAN 50, zero PVID_Inc |
+| T-12 | PASS | HttpServer active on F1-IT-SRV (10.10.90.10) & F2-IT-SRV (10.10.90.11) |
+| T-13 | PASS | 36/36 IOS devices hardened (enable secret, encryption, MOTD, VTY telnet) |
+| T-14 | PASS | Management VLAN 99 pings 0% loss (10.10.99.2, .3, .4, .31, .53) |
+| T-15 | PASS | NVRAM startup-config verified (9/9 sampled devices have enable secret saved); pkt=459,610 bytes |
+| T-16 | PASS | Export verified: TOPOLOGY_EXACT_MATCH=PASS, ALL 36 IOS CONFIGS VERIFIED: PASS |

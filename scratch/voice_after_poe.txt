@@ -1,0 +1,19 @@
+show ip dhcp pool VOICE
+Pool VOICE :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 14
+ Excluded addresses             : 16
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.50.1           10.10.50.1       - 10.10.50.254      14   / 16    / 254
+R-EDGE#
+=== TELEPHONY ===
+show telephony-service
+              ^
+% Invalid input detected at '^' marker.
+	
+R-EDGE#
