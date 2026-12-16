@@ -1,0 +1,99 @@
+=== R-EDGE show ephone ===
+show ephone
+R-EDGE#
+=== R-EDGE show ip dhcp pool ===
+show ip dhcp pool
+
+Pool GF-ADMIN :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 5
+ Excluded addresses             : 16
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.10.1           10.10.10.1       - 10.10.10.254      5    / 16    / 254
+
+Pool GF-FACULTY :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Excluded addresses             : 16
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.20.1           10.10.20.1       - 10.10.20.254      0    / 16    / 254
+
+Pool GF-DISPLAY :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Excluded addresses             : 16
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 10.10.30.1           10.10.30.1       - 10.10.30.254      0    / 16    / 254
+
+Pool F1-LAB1 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased a
+=== CORE-MLS show ip route ===
+show ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/8 is variably subnetted, 19 subnets, 2 masks
+C       10.10.10.0/24 is directly connected, Vlan10
+C       10.10.20.0/24 is directly connected, Vlan20
+C       10.10.30.0/24 is directly connected, Vlan30
+S       10.10.50.0/24 [1/0] via 10.10.255.1
+C       10.10.90.0/24 is directly connected, Vlan90
+C       10.10.99.0/24 is directly connected, Vlan99
+C       10.10.110.0/24 is directly connected, Vlan110
+C       10.10.111.0/24 is directly connected, Vlan111
+C       10.10.112.0/24 is directly connected, Vlan112
+C       10.10.113.0/24 is directly connected, Vlan113
+C       10.10.114.0/24 is directly connected, Vlan114
+ --More-- 
+=== CORE-MLS ping 10.10.255.1 ===
+ping 10.10.255.1
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.10.255.1, timeout is 2 seconds:
+
+=== CORE-MLS ping 10.10.90.10 ===
+
+=== CORE-MLS ping 10.10.10.23 ===
+
+=== CORE-MLS ping 10.10.30.50 (GF-DIR-LED3 static) ===
+
+=== GF-ADM-SW show interfaces trunk ===
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      1-1005
+
+Port        Vlans allowed and active in management domain
+Gig0/1      1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+
+GF-ADM-SW#

@@ -1,0 +1,21 @@
+HOST_IPS_OK=7/488 BAD=481
+BAD_SAMPLE=GF-CONF1-LED:169.254.134.8, GF-CONF2-LED:169.254.200.72, GF-MEET1-LED:169.254.204.153, GF-MEET2-LED:169.254.44.172, GF-HOD-LED:169.254.164.168, GF-DIR-LED1:169.254.122.102, GF-DIR-LED2:169.254.142.130, GF-DIR-LED3:169.254.105.8, GF-COMMON-LED:169.254.184.190, GF-FAC01-PC1:169.254.233.92, GF-FAC01-PC2:169.254.230.238, GF-FAC02-PC1:169.254.171.39, GF-FAC02-PC2:169.254.91.108, GF-FAC03-PC1:169.254.57.155, GF-FAC03-PC2:169.254.56.58
+EPHONE_REG_COUNT=0
+sshhooww  eepphhoonnee  ||  iinncclluuddee  eepphhoonnee--||RREEGGIISSTTEERREEDD||bbuuttttoonn
+
+                   ^
+                   ^
+% Invalid input detected at '^' marker.
+	
+% Invalid input detected at '^' marker.
+	
+R-EDGE#R-EDGE#
+sshhooww  eepphhoonnee  ||  iinncclluuddee  eepphhoonnee--||RREEGGIISSTTEERREEDD||bbuuttttoonn
+
+                   ^
+                   ^
+% Invalid input detected at '^' marker.
+	
+% Invalid input detected at '^' marker.
+	
+R-EDGE#R-EDGE#

@@ -5,11 +5,11 @@
 ---
 
 ## 1. Current state
-- **Status:** EXECUTING. Phases 0-3 DONE (553/553 devices & links verified). Phases 4-5 running.
-- **Last completed step:** P3-01 (553/553 TOPOLOGY_EXACT_MATCH=PASS, Campus_P3.pkt saved)
-- **Next action:** Complete Phase 2, then Phase 3 (endpoints chunks 03_ep_00..07), saving Campus_Network.pkt after every step.
+- **Status:** PAUSED BY USER during Phase 5/6 (staggered DHCP). Everything saved and committed.
+- **Last completed step:** P5-02 (all 553 devices/links + all 36 IOS configs + all 18 VLANs verified; 300/488 hosts leased; 14/29 phones leased; Campus_Network.pkt saved)
+- **Next action:** Open Campus_Network.pkt (if PT closed) -> finish staggered DHCP for remaining ~188 hosts (12-15 hosts/tick, or use static-to-DHCP batches of 12 with ffwd 2 between batches) -> power-cycle 29 phones in 3 batches of 10 (confirm 29/29 registered) -> run Phase 7 hardening (tools\run_phase7.ps1) -> Phase 8 tests T-01..T-16 + reopen test -> Phase 9 docs.
 - **Current .pkt:** `C:\Users\Windows 10\.gemini\antigravity\scratch\campus-network-cisco\Campus_Network.pkt` (and checkpoints in `output\checkpoints\`)
-- **Last checkpoint:** output\checkpoints\Campus_P3.pkt
+- **Last checkpoint:** output\checkpoints\Campus_P5_paused.pkt (identical to Campus_Network.pkt)
 - **Blockers:** none known. A possible blocker is the PT 9 sign-in screen (the user must sign in; never bypass it).
 
 ## 2. One-paragraph project summary
@@ -91,7 +91,7 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 - [x] P1: Generator + validator pass
 - [x] P2: Infrastructure devices + links
 - [x] P3: Endpoints GF / F1 / F2
-- [ ] P4: IOS configuration
+- [x] P4: IOS configuration (all 36 devices verified, all 18 VLANs forwarding, 0 down links)
 - [ ] P5: Host addressing (DHCP ≥ 515 bindings)
 - [ ] P6: Voice (29 registered) + services
 - [ ] P7: Hardening + write memory
@@ -116,3 +116,10 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 - Sandbox has an isolated desktop: screenshots/GUI control of PT only work with BypassSandbox:true. Screenshot helper: System.Drawing CopyFromScreen to scratch\shots\*.png (screen is 1280x720).
 - Constants still guesses: PHONE_PORT='Port 1', LED_MODEL='PC-PT'.
 
+
+## 12. Critical PT 9 + IPC discoveries (from P4-P5)
+- **3560-24PS & 2811 IOS syntax:** MUST put explicit `exit` after every `vlan X / name Y` block AND after every `interface ...` block. Already fixed in `generator\topology.py`.
+- **Direct PT IPC access:** PTBuilder scripts can call `ipc.network()`, `dev.getCommandLine()`, `dev.getPort("FastEthernet0").getIpAddress()`, and write results via `ipc.systemFileManager().writePlainTextToFile(...)`.
+- **PT 2811 DHCP queue limit:** Sending >15-20 DHCP Discovers in the same simulation tick drops excess packets. Always enable DHCP in batches of 12-15 hosts with `ffwd 2` between batches; for phones, power-cycle in 3 batches of 10 (`setPower(false)` -> `ffwd 2` -> `setPower(true)` in batches of 10 -> `ffwd 5`).
+- **Static->DHCP toggle:** Must be separated by at least 1 `ffwd` tick (same-tick toggle is a no-op).
+- **Save path:** User requested active file directly at `C:\Users\Windows 10\.gemini\antigravity\scratch\campus-network-cisco\Campus_Network.pkt` (checkpoints also mirrored in `output\checkpoints\`).

@@ -1,0 +1,24 @@
+HOST_IPS_OK=8/488 BAD=480
+BAD_SAMPLE=GF-CONF1-LED:169.254.134.8, GF-CONF2-LED:169.254.200.72, GF-MEET1-LED:169.254.204.153, GF-MEET2-LED:169.254.44.172, GF-HOD-LED:169.254.164.168, GF-DIR-LED1:169.254.122.102, GF-DIR-LED2:169.254.142.130, GF-COMMON-LED:169.254.184.190, GF-FAC01-PC1:169.254.233.92, GF-FAC01-PC2:169.254.230.238, GF-FAC02-PC1:169.254.171.39, GF-FAC02-PC2:169.254.91.108, GF-FAC03-PC1:169.254.57.155, GF-FAC03-PC2:169.254.56.58, GF-FAC04-PC1:169.254.133.102
+EPHONES_REGISTERED=3/29
+EPHONE_PREVIEW:
+show ephone
+
+ephone-1 Mac:0002.17B2.342D TCP socket:[1] activeLine:0 REGISTERED in SCCP ver 12 and Server in ver 8
+mediaActive:0 offhook:0 ringing:0 reset:0 reset_sent:0 paging 0 debug:0 caps:8
+IP:10.10.50.21 1026 7960   keepalive 43 max_line 2
+ button 1: dn 1  number 1001 CH1   IDLE
+
+ephone-2 Mac:0060.4773.423A TCP socket:[1] activeLine:0 REGISTERED in SCCP ver 12 and Server in ver 8
+mediaActive:0 offhook:0 ringing:0 reset:0 reset_sent:0 paging 0 debug:0 caps:8
+IP:10.10.50.27 1026 7960   keepalive 43 max_line 2
+ button 1: dn 2  number 1002 CH1   IDLE
+
+ephone-3 Mac:000A.41B0.C2D1 TCP socket:[1] activeLine:0 REGISTERED in SCCP ver 12 and Server in ver 8
+mediaActive:0 offhook:0 ringing:0 reset:0 reset_sent:0 paging 0 debug:0 caps:8
+IP:10.10.50.24 1026 7960   keepalive 43 max_line 2
+ button 1: dn 3  number 1003 CH1   IDLE
+
+ephone-4 Mac:0001.9651.5780 TCP socket:[1] activeLine:0 DECEASED
+mediaActive:0 offhook:0 ringing:0 reset:0 reset_sent:0 paging 0 debug:0 caps:8
+IP:10.10.50.26 1026 7960

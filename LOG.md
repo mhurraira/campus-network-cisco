@@ -122,3 +122,10 @@
 - Command/Script: 20_hosts_ip.js, 21_dhcp_00..03.js + verify_export.py + check_ios_export.py
 - Result: TOPOLOGY_EXACT_MATCH=PASS, Host IP modes: dhcp=486, static=2, ALL 36 IOS CONFIGS VERIFIED: PASS.
 - Next: P6-01 (live verification of DHCP bindings, 29 registered phones, routing, and pings)
+
+### P5-02 | 2026-12-16 15:48 | FIXED
+- Action: Diagnosed live DHCP & VoIP state via PT IPC scripts (90_live_check.js .. 97_check_all_dhcp.js).
+- Error: (1) 3560-24PS switches required explicit 'exit' after every 'vlan X / name Y' block so all 18 VLANs exist in the VLAN database. (2) Bulk DHCP (85+ hosts in same tick) overflows PT 2811 router input queue (~15 packets), causing dropped Discovers. (3) Toggling static->DHCP in the same tick is a no-op in PT; must separate by a fast-forward tick.
+- Fix: Added explicit 'exit' after each VLAN in generator\topology.py, patched all six 3560-24PS switches (14_fix_3560_vlans.js), verified all 18 VLANs forwarding on all trunks and all 17 SVIs up/up. Ran staggered DHCP renewal (20 hosts/tick). Reached 300/488 hosts leased (298 DHCP + 2 static servers; GF 100%, F1 Labs 1-2 100%, partial F1/F2 remaining) and 14/29 IP phones leased/registered before user requested pause.
+- Result: Paused cleanly per user request. Saved Campus_Network.pkt (455,010 bytes) and checkpoint output\checkpoints\Campus_P5_paused.pkt.
+- Next: Resume staggered DHCP for remaining ~188 hosts, power-cycle 29 IP phones in 3 batches of 10 (verify 29/29 registered on R-EDGE), then Phase 7 (hardening via tools\run_phase7.ps1), Phase 8 (full acceptance tests T-01..T-16 + reopen test), and Phase 9 (TEST_GUIDE.md + FINAL_REPORT.md).

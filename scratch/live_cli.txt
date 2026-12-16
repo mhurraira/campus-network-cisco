@@ -1,0 +1,2 @@
+DOWN_CONNECTED_PORTS=0
+ERR: TypeError: Property 'getCommandOutput' of object [object Object] is not a function

@@ -1,0 +1,23 @@
+CLI_METHODS: enterChar, enterCommand, flush, getClassName, getCommandInput, getConfigHistory, getCurrentHistory, getDataBits, getFlowControl, getHistorySize, getMode, getName, getObjectUuid, getOutput, getOwnerDevice, getParity, getPrompt, getSpeed, getStopBits, getTelnetClientAt, getTelnetClientCount, getUserHistory, println, registerObjectEvent, setSettings, unregisterObjectEvent, registerEvent, registerDelegate, unregisterEvent, unregisterDelegate
+VM_METHODS: addVlan, addVlanInt, changeVlanName, getClassName, getMaxVlans, getObjectUuid, getOwnerDevice, getVlan, getVlanAt, getVlanByName, getVlanCount, getVlanInt, getVlanIntAt, getVlanIntCount, registerObjectEvent, removeVlan, removeVlanInt, unregisterObjectEvent, registerEvent, registerDelegate, unregisterEvent, unregisterDelegate
+CORE_VLANS(23): [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]
+CORE_SHOW_VLAN:
+show vlan brief
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+CORE_IP_INT_BRIEF:
+show ip interface brief
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+CORE_TRUNK:
+show interfaces trunk
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+R_DHCP_BIND:
+show ip dhcp binding
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 
+R_EPHONE:
+show ephone
+% Please answer 'yes' or 'no'.
+Would you like to enter the initial configuration dialog? [yes/no]: 

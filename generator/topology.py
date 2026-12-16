@@ -139,7 +139,7 @@ def build():
 
 # ---------------------------- IOS config text ------------------------------
 def _vlan_block():
-    return "".join("vlan %d\n name %s\n" % (v, n) for v, n in VLANS.items()) + "exit\n"
+    return "".join("vlan %d\n name %s\nexit\n" % (v, n) for v, n in VLANS.items())
 
 
 def _ranges(ports):

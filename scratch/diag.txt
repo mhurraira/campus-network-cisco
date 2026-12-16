@@ -1,0 +1,96 @@
+CORE_VLAN50:
+show vlan id 50
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+50   VOICE                            active    Fa0/2
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+50   enet  100050     1500  -      -      -        -    -        0      0
+
+CORE-MLS#
+CORE_SVI_30:
+show ip interface Vlan30 | include line protocol|Internet address|Helper
+Vlan30 is up, line protocol is up
+  Internet address is 10.10.30.1/24
+  Helper address is 10.10.255.1
+CORE-MLS#
+CORE_SVI_110:
+show ip interface Vlan110 | include line protocol|Internet address|Helper
+Vlan110 is up, line protocol is up
+  Internet address is 10.10.110.1/24
+  Helper address is 10.10.255.1
+CORE-MLS#
+GF_DIST_TRUNK:
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/1       on           802.1q         trunking      1
+Fa0/2       on           802.1q         trunking      1
+Fa0/3       on           802.1q         trunking      1
+Fa0/4       on           802.1q         trunking      1
+Fa0/5       on           802.1q         trunking      1
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Fa0/1       1-1005
+Fa0/2       1-1005
+Fa0/3       1-1005
+Fa0/4       1-1005
+Fa0/5       1-1005
+Gig0/1      1-1005
+
+Port        Vlans allowed and active in management domain
+Fa0/1       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/2       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/3       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/4       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+Fa0/5       1,10,20,30,50,90,99,110,111,112,113,114,130,210,211,212,213,214,230
+ --More-- 
+F1_DIST_TRUNK:
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/1       on           802.1q         trunking      1
+Fa0/2       on           802.1q         trunking      1
+Fa0/3       on           802.1q         trunking      1
+Fa0/4       on           802.1q         trunking      1
+Fa0/5       on           802.1q         trunking      1
+Fa0/6       on           802.1q         trunking      1
+Fa0/7       on           802.1q         trunking      1
+Fa0/8       on           802.1q         trunking      1
+Fa0/9       on           802.1q         trunking      1
+Fa0/10      on           802.1q         trunking      1
+Fa0/11      on           802.1q         trunking      1
+Fa0/12      on           802.1q         trunking      1
+Fa0/13      on           802.1q         trunking      1
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Fa0/1       1-1005
+Fa0/2       1-1005
+Fa0/3       1-1005
+Fa0/4       1-1005
+Fa0/5       1-1005
+ --More-- 
+R_EDGE_ROUTE:
+show ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 3 masks
+S       10.10.0.0/16 [1/0] via 10.10.255.2
+C       10.10.50.0/24 is directly connected, FastEthernet0/1
+C       10.10.255.0/30 is directly connected, FastEthernet0/0
+
+R-EDGE#
+TEL_METHODS: addDeviceExternalAttributes, clearDeviceExternalAttributes, getCommandLine, getConsoleLine, getDescriptor, getDeviceExternalAttributeValue, getDeviceExternalAttributes, getIpcTerminalLine, getLine, getNextConfigRegister, getPort, getPortAt, getPortCount, getPorts, getPower, getSupportedModule, getUsbPortAt, getUsbPortCount, getVtyLine, setDeviceExternalAttributes, setNextConfigRegister, setPower, skipBoot, subtractDeviceExternalAttributes
+TEL_POWER: true
+TEL_PORT_UP: true
+TOGGLED_DHCP_ON_3_TEST_PCS

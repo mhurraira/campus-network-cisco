@@ -1,0 +1,125 @@
+=== CORE-MLS ===
+>>> show ip interface brief
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+FastEthernet0/1        10.10.255.2     YES manual up                    up 
+FastEthernet0/2        unassigned      YES unset  up                    up 
+FastEthernet0/3        unassigned      YES unset  up                    up 
+FastEthernet0/4        unassigned      YES unset  down                  down 
+FastEthernet0/5        unassigned      YES unset  down                  down 
+FastEthernet0/6        unassigned      YES unset  down                  down 
+FastEthernet0/7        unassigned      YES unset  down                  down 
+FastEthernet0/8        unassigned      YES unset  down                  down 
+FastEthernet0/9        unassigned      YES unset  down                  down 
+FastEthernet0/10       unassigned      YES unset  down                  down 
+FastEthernet0/11       unassigned      YES unset  down                  down 
+FastEthernet0/12       unassigned      YES unset  down                  down 
+FastEthernet0/13       unassigned      YES unset  down                  down 
+FastEthernet0/14       unassigned      YES unset  down                  down 
+FastEthernet0/15       unassigned      YES unset  down                  down 
+FastEthernet0/16       unassigned      YES unset  down                  down 
+FastEthernet0/17       unassigned      YES unset  down                  down 
+FastEthernet0/18       unassigned      YES unset  down                  down 
+FastEthernet0/19       unassigned      YES unset  down                  down 
+FastEthernet0/20       unassigned      YES unset  down                  down 
+FastEthernet0/21       unassigned      YES unset  down                  down 
+ --More-- 
+>>> show interfaces trunk
+
+CORE-MLS#how interfaces trunk
+             ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS#
+
+=== R-EDGE ===
+>>> show ip interface brief
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+FastEthernet0/0        10.10.255.1     YES manual up                    up 
+FastEthernet0/1        10.10.50.1      YES manual up                    up 
+Vlan1                  unassigned      YES unset  up                    down
+R-EDGE#
+>>> show ip dhcp binding
+show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+10.10.10.23      0001.43C9.D319           --                     Automatic
+10.10.10.24      00E0.8FE2.AD7E           --                     Automatic
+10.10.10.21      0060.5C53.0105           --                     Automatic
+10.10.10.22      0007.EC42.7488           --                     Automatic
+10.10.10.25      0002.1768.CCA6           --                     Automatic
+R-EDGE#
+>>> show ephone
+show ephone
+R-EDGE#
+
+=== GF-ADM-SW ===
+>>> show vlan brief
+show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20, Fa0/21, Fa0/22
+                                                Fa0/23, Fa0/24, Gig0/2
+10   GF-ADMIN                         active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5
+20   GF-FACULTY                       active    
+30   GF-DISPLAY                       active    Fa0/6, Fa0/7, Fa0/8, Fa0/9
+                                                Fa0/10, Fa0/11, Fa0/12, Fa0/13
+                                                Fa0/14
+50   VOICE                            active    
+90   SERVERS                          active    
+99   MGMT                             active    
+110  F1-LAB1                          active    
+111  F1-LAB2                          active    
+112  F1-LAB3                          active    
+113  F1-LAB4                          active    
+114  F1-RESEARCH                      active    
+130  F1-DISPLAY                       active    
+210  F2-LAB1                          active    
+ --More-- 
+>>> show interfaces trunk
+
+GF-ADM-SW#how interfaces trunk
+              ^
+% Invalid input detected at '^' marker.
+	
+GF-ADM-SW#
+
+=== GF-VOC-SW1 ===
+>>> show vlan brief
+show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/16, Fa0/17, Fa0/18, Fa0/19
+                                                Fa0/20, Fa0/21, Fa0/22, Fa0/23
+                                                Fa0/24, Gig0/2
+10   F2-DISPLAY                       active    
+50   VLAN0050                         active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15
+99   VLAN0099                         active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+GF-VOC-SW1#
+>>> show interfaces trunk
+show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      1-1005
+
+Port        Vlans allowed and active in management domain
+Gig0/1      1,10,50,99
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      1,50
+
+GF-VOC-SW1#
