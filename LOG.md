@@ -104,3 +104,9 @@
 - Command/Script: 01_infra_devices.js, 02_infra_links.js
 - Result: Export verified: devices=38/38, links=38/38, pktSize=185,557 bytes.
 - Next: P3-01 (endpoints 03_ep_00..07)
+
+### P3-01 | 2026-12-16 15:04 | OK
+- Action: Added all 515 endpoints and links in 8 chunks (03_ep_00..07.js), saving Campus_Network.pkt after every chunk and checkpointing output\checkpoints\Campus_P3.pkt.
+- Command/Script: tools\run_phase3.ps1 + generator\verify_export.py
+- Result: TOPOLOGY_EXACT_MATCH=PASS. 553/553 devices (1x2811, 6x3560-24PS, 29x2960-24TT, 2xServer-PT, 486xPC-PT [449 PC + 37 LED], 29x7960), 553/553 links, pktSize=425,315 bytes.
+- Next: P4-01 (IOS config for all 36 devices) and P5-01 (static servers + DHCP)

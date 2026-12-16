@@ -5,11 +5,11 @@
 ---
 
 ## 1. Current state
-- **Status:** EXECUTING. Phases 0 & 1 DONE. Phase 2 (infrastructure) running.
-- **Last completed step:** P0-04 (PTBuilder verified, probe passed, PHONE_PORT=Switch, scripts regenerated)
+- **Status:** EXECUTING. Phases 0-3 DONE (553/553 devices & links verified). Phases 4-5 running.
+- **Last completed step:** P3-01 (553/553 TOPOLOGY_EXACT_MATCH=PASS, Campus_P3.pkt saved)
 - **Next action:** Complete Phase 2, then Phase 3 (endpoints chunks 03_ep_00..07), saving Campus_Network.pkt after every step.
 - **Current .pkt:** `C:\Users\Windows 10\.gemini\antigravity\scratch\campus-network-cisco\Campus_Network.pkt` (and checkpoints in `output\checkpoints\`)
-- **Last checkpoint:** none
+- **Last checkpoint:** output\checkpoints\Campus_P3.pkt
 - **Blockers:** none known. A possible blocker is the PT 9 sign-in screen (the user must sign in; never bypass it).
 
 ## 2. One-paragraph project summary
@@ -89,8 +89,8 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 - [x] PLAN: Plan, log, memory, repo created (Opus)
 - [x] P0: Preflight and probe (PTBuilder 2026.12.15.1 verified, probe passed)
 - [x] P1: Generator + validator pass
-- [ ] P2: Infrastructure devices + links
-- [ ] P3: Endpoints GF / F1 / F2
+- [x] P2: Infrastructure devices + links
+- [x] P3: Endpoints GF / F1 / F2
 - [ ] P4: IOS configuration
 - [ ] P5: Host addressing (DHCP ≥ 515 bindings)
 - [ ] P6: Voice (29 registered) + services
@@ -115,3 +115,4 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 - Script names differ slightly from PLAN 9.4: 03_ep_00..07 (endpoints, 70 per chunk), 21_dhcp_00..03, 30_harden_{core_router,gf,f1,f2}.js. Run order: 01,02,03_ep_*,10,11,12,13,20,21_*,(wait/ffwd),30_*.
 - Sandbox has an isolated desktop: screenshots/GUI control of PT only work with BypassSandbox:true. Screenshot helper: System.Drawing CopyFromScreen to scratch\shots\*.png (screen is 1280x720).
 - Constants still guesses: PHONE_PORT='Port 1', LED_MODEL='PC-PT'.
+
