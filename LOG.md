@@ -110,3 +110,15 @@
 - Command/Script: tools\run_phase3.ps1 + generator\verify_export.py
 - Result: TOPOLOGY_EXACT_MATCH=PASS. 553/553 devices (1x2811, 6x3560-24PS, 29x2960-24TT, 2xServer-PT, 486xPC-PT [449 PC + 37 LED], 29x7960), 553/553 links, pktSize=425,315 bytes.
 - Next: P4-01 (IOS config for all 36 devices) and P5-01 (static servers + DHCP)
+
+### P4-01 | 2026-12-16 15:16 | FIXED
+- Action: Applied IOS configs to all 36 network devices (10_cfg_core_router.js, 11_cfg_gf.js, 12_cfg_f1.js, 13_cfg_f2.js).
+- Error: First pass had 13 config errors on 3560-24PS switches and R-EDGE (2811) because interface blocks lacked explicit 'exit' before the next 'interface' line, causing subsequent interface commands to overwrite the first interface.
+- Fix: Added explicit 'exit' after every interface/interface-range block in generator\topology.py, regenerated all scripts, and re-applied all 4 IOS scripts.
+- Result: ALL 36 IOS CONFIGS VERIFIED: PASS (16 DHCP pools, 29 ephone-dns, all SVIs, trunks, routes, mgmt IPs confirmed via Export).
+
+### P5-01 | 2026-12-16 15:17 | OK
+- Action: Configured static IPs on F1-IT-SRV (10.10.90.10) and F2-IT-SRV (10.10.90.11), and DHCP on all 486 PCs/LEDs (with post-convergence retry + fast-forward). Saved Campus_Network.pkt and checkpoint Campus_P5.pkt.
+- Command/Script: 20_hosts_ip.js, 21_dhcp_00..03.js + verify_export.py + check_ios_export.py
+- Result: TOPOLOGY_EXACT_MATCH=PASS, Host IP modes: dhcp=486, static=2, ALL 36 IOS CONFIGS VERIFIED: PASS.
+- Next: P6-01 (live verification of DHCP bindings, 29 registered phones, routing, and pings)

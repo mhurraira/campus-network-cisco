@@ -43,26 +43,32 @@ interface GigabitEthernet0/1
  description TO-CORE-MLS-FastEthernet0/3
  switchport trunk encapsulation dot1q
  switchport mode trunk
+exit
 interface FastEthernet0/1
  description TO-GF-ADM-SW-Gi0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
+exit
 interface FastEthernet0/2
  description TO-GF-FAC-SW1-Gi0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
+exit
 interface FastEthernet0/3
  description TO-GF-FAC-SW2-Gi0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
+exit
 interface FastEthernet0/4
  description TO-GF-VOC-SW1-Gi0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
+exit
 interface FastEthernet0/5
  description TO-GF-VOC-SW2-Gi0/1
  switchport trunk encapsulation dot1q
  switchport mode trunk
+exit
 interface Vlan99
  ip address 10.10.99.2 255.255.255.0
  no shutdown

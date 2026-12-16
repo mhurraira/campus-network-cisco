@@ -42,14 +42,17 @@ exit
 interface GigabitEthernet0/1
  description TO-F2-DIST-Fa0/7
  switchport mode trunk
+exit
 interface range FastEthernet0/1 - 6
  switchport mode access
  switchport access vlan 212
  spanning-tree portfast
+exit
 interface FastEthernet0/7
  switchport mode access
  switchport access vlan 230
  spanning-tree portfast
+exit
 interface Vlan99
  ip address 10.10.99.47 255.255.255.0
  no shutdown

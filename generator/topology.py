@@ -171,9 +171,10 @@ def cfg_switch(t, name):
     o += _vlan_block()
     if s["role"] == "core":
         o += ("interface FastEthernet0/1\n description TO-R-EDGE-Fa0/0\n no switchport\n"
-              " ip address 10.10.255.2 255.255.255.252\n no shutdown\n"
+              " no ip helper-address 10.10.255.1\n no spanning-tree portfast\n"
+              " ip address 10.10.255.2 255.255.255.252\n no shutdown\nexit\n"
               "interface FastEthernet0/2\n description TO-R-EDGE-Fa0/1-VOICE\n switchport mode access\n"
-              " switchport access vlan 50\n spanning-tree portfast\n")
+              " switchport access vlan 50\n spanning-tree portfast\nexit\n")
     for port, desc in s["trunks"].items():
         pass
     trunk_ports = list(s["trunks"].items())
@@ -182,7 +183,7 @@ def cfg_switch(t, name):
         o += "interface %s\n description %s\n" % (port, desc)
         if l3:
             o += " switchport trunk encapsulation dot1q\n"
-        o += " switchport mode trunk\n"
+        o += " switchport mode trunk\nexit\n"
     # access ports grouped by vlan
     byv = OrderedDict()
     for port, (v, ep) in s["access"].items():
@@ -193,7 +194,7 @@ def cfg_switch(t, name):
                 o += "interface range FastEthernet0/%d - %d\n" % (r[0], r[-1])
             else:
                 o += "interface FastEthernet0/%d\n" % r[0]
-            o += " switchport mode access\n switchport access vlan %d\n spanning-tree portfast\n" % v
+            o += " switchport mode access\n switchport access vlan %d\n spanning-tree portfast\nexit\n" % v
     if s["role"] == "core":
         for v in VLANS:
             if v == 50:
@@ -201,8 +202,8 @@ def cfg_switch(t, name):
             o += "interface Vlan%d\n ip address 10.10.%d.1 255.255.255.0\n" % (v, v)
             if v in DHCP_VLANS:
                 o += " ip helper-address 10.10.255.1\n"
-            o += " no shutdown\n"
-        o += "exit\nip route 10.10.50.0 255.255.255.0 10.10.255.1\n"
+            o += " no shutdown\nexit\n"
+        o += "ip route 10.10.50.0 255.255.255.0 10.10.255.1\n"
     else:
         o += "interface Vlan99\n ip address %s 255.255.255.0\n no shutdown\nexit\nip default-gateway 10.10.99.1\n" % s["mgmt"]
     o += "end\nwrite memory\n"
@@ -211,7 +212,7 @@ def cfg_switch(t, name):
 
 def cfg_router():
     o = ("enable\nconfigure terminal\nhostname R-EDGE\nno ip domain-lookup\n"
-         "interface FastEthernet0/0\n description TO-CORE-MLS-Fa0/1\n ip address 10.10.255.1 255.255.255.252\n no shutdown\n"
+         "interface FastEthernet0/0\n description TO-CORE-MLS-Fa0/1\n ip address 10.10.255.1 255.255.255.252\n no shutdown\nexit\n"
          "interface FastEthernet0/1\n description VOICE-GW-VLAN50\n ip address 10.10.50.1 255.255.255.0\n no shutdown\nexit\n"
          "ip route 10.10.0.0 255.255.0.0 10.10.255.2\n")
     for v in DHCP_VLANS + [50]:
@@ -232,14 +233,13 @@ def cfg_router():
 
 def cfg_harden(t, name):
     o = "enable\nconfigure terminal\nservice password-encryption\nbanner motd #Authorized access only - Campus Network#\n"
-    o += "line console 0\n password Console@123\n login\nline vty 0 4\n password Vty@123\n login\n transport input telnet\nexit\n"
+    o += "line console 0\n password Console@123\n login\nexit\nline vty 0 4\n password Vty@123\n login\n transport input telnet\nexit\n"
     if name != "R-EDGE":
         fa, gi = unused_ports(t, name)
         for r in _ranges(fa):
-            o += ("interface range FastEthernet0/%d - %d\n shutdown\n" % (r[0], r[-1])) if len(r) > 1 \
-                else "interface FastEthernet0/%d\n shutdown\n" % r[0]
+            o += ("interface range FastEthernet0/%d - %d\n shutdown\nexit\n" % (r[0], r[-1])) if len(r) > 1 \
+                else "interface FastEthernet0/%d\n shutdown\nexit\n" % r[0]
         for n in gi:
-            o += "interface GigabitEthernet0/%d\n shutdown\n" % n
-        o += "exit\n"
+            o += "interface GigabitEthernet0/%d\n shutdown\nexit\n" % n
     o += "enable secret Cisco@123\nend\nwrite memory\n"
     return o

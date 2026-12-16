@@ -6,6 +6,7 @@ interface FastEthernet0/0
  description TO-CORE-MLS-Fa0/1
  ip address 10.10.255.1 255.255.255.252
  no shutdown
+exit
 interface FastEthernet0/1
  description VOICE-GW-VLAN50
  ip address 10.10.50.1 255.255.255.0
