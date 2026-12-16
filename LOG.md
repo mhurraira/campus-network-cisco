@@ -98,3 +98,9 @@
 - Command/Script: pt_ctrl.ps1 run 00_probe.js + 00_probe2.js + export + new
 - Result: All models confirmed (2811, 3560-24PS, 2960-24TT, PC-PT, Server-PT, 7960). Confirmed 7960 network port = 'Switch' (NOT 'Port 1'). Confirmed Fa<->Gi cross link works, 2811 initial setup dialog auto-handled by PTBuilder, multiline configureIosDevice works, configurePcIp static+DHCP works, canvas reaches (3999, 2800), Export reads back full topology+configs. Updated topology.py PHONE_PORT='Switch' and regenerated all scripts (ALL CHECKS PASSED). Cleared probe workspace.
 - Next: P2-01 (infrastructure devices + links)
+
+### P2-01 | 2026-12-16 15:01 | OK
+- Action: Built all 38 infrastructure devices (1x2811, 6x3560-24PS, 29x2960-24TT, 2xServer-PT) and 38 inter-switch/router/server links. Saved Campus_Network.pkt and checkpoint output\checkpoints\Campus_P2.pkt.
+- Command/Script: 01_infra_devices.js, 02_infra_links.js
+- Result: Export verified: devices=38/38, links=38/38, pktSize=185,557 bytes.
+- Next: P3-01 (endpoints 03_ep_00..07)

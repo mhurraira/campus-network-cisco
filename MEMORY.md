@@ -5,10 +5,10 @@
 ---
 
 ## 1. Current state
-- **Status:** EXECUTING. Phase 1 DONE (generator validated). Phase 0 probe BLOCKED on PT login (E-01).
-- **Last completed step:** P1-01 (generator + scripts + configs generated, git committed)
-- **Next action:** User signs in to PT (Cisco Packet Tracer Login window is open; PT launched OUTSIDE sandbox, process PacketTracer). Then P0.4: install tools\Builder.pts (Extensions > Scripting > Configure PT Script Modules > Add > Start), run scripts\00_probe.js, record facts in section 6, update generator constants (LED_MODEL, PHONE_PORT, STEP_X) in generator\topology.py, rerun build.py.
-- **Current .pkt:** none yet → will be `output\Campus_Network.pkt`
+- **Status:** EXECUTING. Phases 0 & 1 DONE. Phase 2 (infrastructure) running.
+- **Last completed step:** P0-04 (PTBuilder verified, probe passed, PHONE_PORT=Switch, scripts regenerated)
+- **Next action:** Complete Phase 2, then Phase 3 (endpoints chunks 03_ep_00..07), saving Campus_Network.pkt after every step.
+- **Current .pkt:** `C:\Users\Windows 10\.gemini\antigravity\scratch\campus-network-cisco\Campus_Network.pkt` (and checkpoints in `output\checkpoints\`)
 - **Last checkpoint:** none
 - **Blockers:** none known. A possible blocker is the PT 9 sign-in screen (the user must sign in; never bypass it).
 
@@ -56,22 +56,22 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 | PT exe | C:\Program Files\Cisco Packet Tracer 9.0.1\bin\PacketTracer.exe | PLAN-02 |
 | PT user dir | C:\Users\Windows 10\Cisco Packet Tracer 9.0.1\ | PLAN-02 |
 | Python | 3.11.9 | PLAN-02 |
-| PTBuilder installed? | No (as of PLAN-02) | PLAN-02 |
-| PTBuilder works on PT 9? | _TBD_ | P0 |
-| Sign-in required at launch? | _TBD_ | P0 |
-| Model string: router | `2811` (verify) | P0 |
-| Model string: MLS | `3560-24PS` (verify) | P0 |
-| Model string: access | `2960-24TT` (verify) | P0 |
-| Model string: PC / Server | `PC-PT` / `Server-PT` (verify) | P0 |
-| Model string: IP phone | `7960` (verify) | P0 |
-| IP phone network port name | _TBD_ (expected `Switch`) | P0 |
-| LED model chosen | _TBD_ (fallback `PC-PT`) | P0 |
-| 2811 setup dialog must be answered? | _TBD_ | P0 |
-| Multi-line configureIosDevice works? | _TBD_ | P0 |
-| Can scripts read back IPs/CLI output? | _TBD_ | P0 |
-| Canvas reaches (4000,2800)? | _TBD_ | P0 |
-| Gi↔Fa copper link comes up? | _TBD_ | P0 |
-| GUI automation method that worked | _TBD_ | P0 |
+| PTBuilder installed? | Yes (2026.12.15.1) | P0-04 |
+| PTBuilder works on PT 9? | Yes (Builder Code Editor CWebView) | P0-04 |
+| Sign-in required at launch? | Yes (user signed in) | P0-03/04 |
+| Model string: router | `2811` (confirmed) | P0-04 |
+| Model string: MLS | `3560-24PS` (confirmed) | P0-04 |
+| Model string: access | `2960-24TT` (confirmed) | P0-04 |
+| Model string: PC / Server | `PC-PT` / `Server-PT` (confirmed) | P0-04 |
+| Model string: IP phone | `7960` (confirmed) | P0-04 |
+| IP phone network port name | `Switch` (confirmed; `Port 1` failed) | P0-04 |
+| LED model chosen | `PC-PT` (`TV-PT` is coax-only) | P0-04 |
+| 2811 setup dialog must be answered? | No (PTBuilder auto-handles it) | P0-04 |
+| Multi-line configureIosDevice works? | Yes (`\n` separated) | P0-04 |
+| Can scripts read back IPs/CLI output? | Export button reads full topology+running-config+PC IPs | P0-04 |
+| Canvas reaches (4000,2800)? | Yes (confirmed at 3999,2800) | P0-04 |
+| Gi↔Fa copper link comes up? | Yes (cross cable confirmed) | P0-04 |
+| GUI automation method that worked | UIA (`tools\pt_ctrl.ps1`) + real mouse clicks on WebView buttons | P0-04 |
 
 ## 7. Known gotchas (learned and anticipated)
 1. 2960 rejects `switchport trunk encapsulation dot1q`; 3560 **requires** it before `switchport mode trunk`.
@@ -87,7 +87,7 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 
 ## 8. Phase checklist (tick as completed; mirror LOG.md)
 - [x] PLAN: Plan, log, memory, repo created (Opus)
-- [ ] P0: Preflight and probe (downloaded Builder.pts; PT login pending)
+- [x] P0: Preflight and probe (PTBuilder 2026.12.15.1 verified, probe passed)
 - [x] P1: Generator + validator pass
 - [ ] P2: Infrastructure devices + links
 - [ ] P3: Endpoints GF / F1 / F2

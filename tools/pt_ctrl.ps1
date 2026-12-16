@@ -14,6 +14,7 @@ public class Win32 {
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
     [DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int e);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
 }
 "@
 [Win32]::SetProcessDPIAware() | Out-Null
@@ -84,24 +85,39 @@ function Get-BuilderStatus($wv) {
 
 function Run-Js($jsCode) {
     $wv = Ensure-Builder
-    [Win32]::SetForegroundWindow([IntPtr]$wv.Current.NativeWindowHandle) | Out-Null
+    $h = [IntPtr]$wv.Current.NativeWindowHandle
+    [Win32]::ShowWindow($h, 9) | Out-Null
+    [Win32]::SetWindowPos($h, [IntPtr](-1), 0, 0, 0, 0, 3) | Out-Null
+    [Win32]::SetForegroundWindow($h) | Out-Null
+    Start-Sleep -Milliseconds 350
+    $oldSt = Get-BuilderStatus $wv
+    Click-El (Find-Btn $wv 'Clear')
     Start-Sleep -Milliseconds 300
     $edit = $wv.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
-    Click-El $edit
-    Start-Sleep -Milliseconds 200
     Set-Clipboard -Value $jsCode
-    Start-Sleep -Milliseconds 150
+    Start-Sleep -Milliseconds 200
+    Click-El $edit
+    Start-Sleep -Milliseconds 250
     [Windows.Forms.SendKeys]::SendWait('^a')
     Start-Sleep -Milliseconds 150
     [Windows.Forms.SendKeys]::SendWait('^v')
     Start-Sleep -Milliseconds 400
+    # Verify text actually pasted (fallback to ValuePattern if needed)
+    $val = ""
+    try { $val = $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value } catch {}
+    if (-not $val -or $val.Trim().Length -eq 0) {
+        Click-El $edit
+        Start-Sleep -Milliseconds 250
+        [Windows.Forms.SendKeys]::SendWait('^v')
+        Start-Sleep -Milliseconds 400
+    }
     Click-El (Find-Btn $wv 'Run')
     Start-Sleep -Seconds $WaitSec
-    $deadline = (Get-Date).AddSeconds(90)
+    $deadline = (Get-Date).AddSeconds(60)
     $st = ""
     while ((Get-Date) -lt $deadline) {
         $st = Get-BuilderStatus $wv
-        if ($st -match 'Ready|Done|Finished|Error|Complete') { break }
+        if (($st -ne $oldSt) -and ($st -match 'finished|Ready|Done|Error|Complete')) { break }
         Start-Sleep -Milliseconds 500
     }
     Write-Host "STATUS: $st"
@@ -117,13 +133,25 @@ switch ($Action) {
     }
     'export' {
         $wv = Ensure-Builder
-        [Win32]::SetForegroundWindow([IntPtr]$wv.Current.NativeWindowHandle) | Out-Null
+        $h = [IntPtr]$wv.Current.NativeWindowHandle
+        [Win32]::ShowWindow($h, 9) | Out-Null
+        [Win32]::SetWindowPos($h, [IntPtr](-1), 0, 0, 0, 0, 3) | Out-Null
+        [Win32]::SetForegroundWindow($h) | Out-Null
         Start-Sleep -Milliseconds 300
+        $oldSt = Get-BuilderStatus $wv
         Click-El (Find-Btn $wv 'Export')
         Start-Sleep -Seconds $WaitSec
-        $edit = $wv.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
-        $val = $edit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
-        if ($Arg) { Set-Content -Path $Arg -Value $val -Encoding UTF8; Write-Host "Exported $(($val -split "`n").Count) lines to $Arg" }
+        $deadline = (Get-Date).AddSeconds(30)
+        while ((Get-Date) -lt $deadline) {
+            $st = Get-BuilderStatus $wv
+            if (($st -ne $oldSt) -and ($st -match 'Exported')) { break }
+            Start-Sleep -Milliseconds 400
+        }
+        Set-Clipboard -Value " "
+        Click-El (Find-Btn $wv 'Copy')
+        Start-Sleep -Milliseconds 600
+        $val = Get-Clipboard -Raw
+        if ($Arg) { Set-Content -Path $Arg -Value $val -Encoding UTF8; Write-Host "Exported $(($val -split "`n").Count) lines ($($val.Length) chars) to $Arg" }
         else { Write-Output $val }
     }
     'ffwd' {
@@ -187,18 +215,28 @@ switch ($Action) {
         Write-Host "SaveAs complete: exists=$(Test-Path $Arg)"
     }
     'new' {
+        $wv = Find-Win 'CWebView'
+        if ($wv) { [Win32]::SetWindowPos([IntPtr]$wv.Current.NativeWindowHandle, [IntPtr](-2), 0, 0, 0, 0, 3) | Out-Null }
         $pt = Find-Win 'CAppWindow'
+        [Win32]::SetForegroundWindow([IntPtr]$pt.Current.NativeWindowHandle) | Out-Null
+        Start-Sleep -Milliseconds 200
         Invoke-El (Find-Btn $pt 'New')
         Start-Sleep -Seconds 1
-        foreach ($w in $root.FindAll([System.Windows.Automation.TreeScope]::Children, [System.Windows.Automation.Condition]::TrueCondition)) {
-            if (($ptPids -contains $w.Current.ProcessId) -and ($w.Current.ClassName -notin @('CAppWindow','CWebView'))) {
-                $noBtn = Find-Btn $w 'No'
-                if ($noBtn) { Invoke-El $noBtn; Start-Sleep -Seconds 1 }
+        $noBtn = Find-Btn $pt 'No'
+        if (-not $noBtn) {
+            foreach ($w in $root.FindAll([System.Windows.Automation.TreeScope]::Children, [System.Windows.Automation.Condition]::TrueCondition)) {
+                if (($ptPids -contains $w.Current.ProcessId) -and ($w.Current.ClassName -notin @('CAppWindow','CWebView'))) {
+                    $noBtn = Find-Btn $w 'No'
+                    if ($noBtn) { break }
+                }
             }
         }
+        if ($noBtn) { Invoke-El $noBtn; Start-Sleep -Seconds 1 }
         Write-Host "New workspace ready"
     }
     'shot' {
+        $wv = Find-Win 'CWebView'
+        if ($wv) { [Win32]::SetWindowPos([IntPtr]$wv.Current.NativeWindowHandle, [IntPtr](-2), 0, 0, 0, 0, 3) | Out-Null }
         $pt = Find-Win 'CAppWindow'
         [Win32]::SetForegroundWindow([IntPtr]$pt.Current.NativeWindowHandle) | Out-Null
         Start-Sleep -Milliseconds 400
