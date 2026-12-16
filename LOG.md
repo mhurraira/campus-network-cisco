@@ -70,3 +70,25 @@
 | T-15 | | |
 | T-16 | | |
 -->
+
+### P0-01 | 2026-12-16 14:22 | OK
+- Action: Environment re-check + assumptions A-1..A-6 accepted as written in PLAN.md section 2.
+- Result: PT 9.0.1.0858, Python 3.11.9, Git 2.56.1 confirmed.
+
+### P0-02 | 2026-12-16 14:24 | OK
+- Action: Downloaded PTBuilder (user ran 'execute plan' = permission).
+- Command/Script: Invoke-WebRequest github.com/kimmknight/PTBuilder/raw/main/Builder.pts -> tools\Builder.pts (BypassSandbox: network)
+- Result: 91,330 bytes, encrypted .pts header F7 58 B7 08 (expected for PT extension).
+
+### P0-03 | 2026-12-16 14:26 | DEVIATION
+- Action: Launched PT inside sandbox -> window invisible to screenshots (sandbox has an isolated desktop). Relaunched PT outside sandbox (BypassSandbox) so the window can be seen/controlled (PLAN 9.2).
+- Result: PT 9 opens 'Cisco Packet Tracer Login' (Networking Academy LOGIN button). Screenshot: scratch/shots/p0_02.png
+- Error: E-01 (login required). Per plan: NOT bypassing. User must sign in.
+- Next: P1 (generator, no PT needed) while waiting for user sign-in; then P0.4 probe.
+
+### P1-01 | 2026-12-16 14:40 | OK
+- Action: Wrote generator (generator/topology.py, validate.py, build.py) and ran it.
+- Command/Script: python generator\build.py
+- Result: ALL CHECKS PASSED: 449 PC, 29 tel, 37 LED, 2 srv, 1x2811, 6x3560-24PS, 29x2960-24TT, 553 devices, 553 links. Generated 23 scripts (scripts/), 35 configs (configs/), inventory CSVs. Hand-written scripts/00_probe.js added.
+- Error: validator first expected 551 links (my arithmetic error: 31 access uplinks incl. 2 voice 3560s, not 29). Correct = 553, validator fixed.
+- Next: P0.4 (PT sign-in by user, then probe)

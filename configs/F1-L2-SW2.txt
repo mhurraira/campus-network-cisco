@@ -1,0 +1,59 @@
+enable
+configure terminal
+hostname F1-L2-SW2
+no ip domain-lookup
+vlan 10
+ name GF-ADMIN
+vlan 20
+ name GF-FACULTY
+vlan 30
+ name GF-DISPLAY
+vlan 50
+ name VOICE
+vlan 90
+ name SERVERS
+vlan 99
+ name MGMT
+vlan 110
+ name F1-LAB1
+vlan 111
+ name F1-LAB2
+vlan 112
+ name F1-LAB3
+vlan 113
+ name F1-LAB4
+vlan 114
+ name F1-RESEARCH
+vlan 130
+ name F1-DISPLAY
+vlan 210
+ name F2-LAB1
+vlan 211
+ name F2-LAB2
+vlan 212
+ name F2-LAB3
+vlan 213
+ name F2-LAB4
+vlan 214
+ name F2-RESEARCH
+vlan 230
+ name F2-DISPLAY
+exit
+interface GigabitEthernet0/1
+ description TO-F1-DIST-Fa0/5
+ switchport mode trunk
+interface range FastEthernet0/1 - 16
+ switchport mode access
+ switchport access vlan 111
+ spanning-tree portfast
+interface FastEthernet0/17
+ switchport mode access
+ switchport access vlan 130
+ spanning-tree portfast
+interface Vlan99
+ ip address 10.10.99.25 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.10.99.1
+end
+write memory

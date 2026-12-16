@@ -1,0 +1,134 @@
+enable
+configure terminal
+hostname CORE-MLS
+no ip domain-lookup
+ip routing
+vlan 10
+ name GF-ADMIN
+vlan 20
+ name GF-FACULTY
+vlan 30
+ name GF-DISPLAY
+vlan 50
+ name VOICE
+vlan 90
+ name SERVERS
+vlan 99
+ name MGMT
+vlan 110
+ name F1-LAB1
+vlan 111
+ name F1-LAB2
+vlan 112
+ name F1-LAB3
+vlan 113
+ name F1-LAB4
+vlan 114
+ name F1-RESEARCH
+vlan 130
+ name F1-DISPLAY
+vlan 210
+ name F2-LAB1
+vlan 211
+ name F2-LAB2
+vlan 212
+ name F2-LAB3
+vlan 213
+ name F2-LAB4
+vlan 214
+ name F2-RESEARCH
+vlan 230
+ name F2-DISPLAY
+exit
+interface FastEthernet0/1
+ description TO-R-EDGE-Fa0/0
+ no switchport
+ ip address 10.10.255.2 255.255.255.252
+ no shutdown
+interface FastEthernet0/2
+ description TO-R-EDGE-Fa0/1-VOICE
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+interface FastEthernet0/3
+ description TO-GF-DIST-Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+interface GigabitEthernet0/1
+ description TO-F1-DIST-Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+interface GigabitEthernet0/2
+ description TO-F2-DIST-Gi0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+interface Vlan10
+ ip address 10.10.10.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan20
+ ip address 10.10.20.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan30
+ ip address 10.10.30.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan90
+ ip address 10.10.90.1 255.255.255.0
+ no shutdown
+interface Vlan99
+ ip address 10.10.99.1 255.255.255.0
+ no shutdown
+interface Vlan110
+ ip address 10.10.110.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan111
+ ip address 10.10.111.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan112
+ ip address 10.10.112.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan113
+ ip address 10.10.113.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan114
+ ip address 10.10.114.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan130
+ ip address 10.10.130.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan210
+ ip address 10.10.210.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan211
+ ip address 10.10.211.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan212
+ ip address 10.10.212.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan213
+ ip address 10.10.213.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan214
+ ip address 10.10.214.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+interface Vlan230
+ ip address 10.10.230.1 255.255.255.0
+ ip helper-address 10.10.255.1
+ no shutdown
+exit
+ip route 10.10.50.0 255.255.255.0 10.10.255.1
+end
+write memory

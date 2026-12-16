@@ -1,0 +1,206 @@
+enable
+configure terminal
+hostname R-EDGE
+no ip domain-lookup
+interface FastEthernet0/0
+ description TO-CORE-MLS-Fa0/1
+ ip address 10.10.255.1 255.255.255.252
+ no shutdown
+interface FastEthernet0/1
+ description VOICE-GW-VLAN50
+ ip address 10.10.50.1 255.255.255.0
+ no shutdown
+exit
+ip route 10.10.0.0 255.255.0.0 10.10.255.2
+ip dhcp excluded-address 10.10.10.1 10.10.10.20
+ip dhcp excluded-address 10.10.20.1 10.10.20.20
+ip dhcp excluded-address 10.10.30.1 10.10.30.20
+ip dhcp excluded-address 10.10.110.1 10.10.110.20
+ip dhcp excluded-address 10.10.111.1 10.10.111.20
+ip dhcp excluded-address 10.10.112.1 10.10.112.20
+ip dhcp excluded-address 10.10.113.1 10.10.113.20
+ip dhcp excluded-address 10.10.114.1 10.10.114.20
+ip dhcp excluded-address 10.10.130.1 10.10.130.20
+ip dhcp excluded-address 10.10.210.1 10.10.210.20
+ip dhcp excluded-address 10.10.211.1 10.10.211.20
+ip dhcp excluded-address 10.10.212.1 10.10.212.20
+ip dhcp excluded-address 10.10.213.1 10.10.213.20
+ip dhcp excluded-address 10.10.214.1 10.10.214.20
+ip dhcp excluded-address 10.10.230.1 10.10.230.20
+ip dhcp excluded-address 10.10.50.1 10.10.50.20
+ip dhcp pool GF-ADMIN
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool GF-FACULTY
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool GF-DISPLAY
+ network 10.10.30.0 255.255.255.0
+ default-router 10.10.30.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F1-LAB1
+ network 10.10.110.0 255.255.255.0
+ default-router 10.10.110.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F1-LAB2
+ network 10.10.111.0 255.255.255.0
+ default-router 10.10.111.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F1-LAB3
+ network 10.10.112.0 255.255.255.0
+ default-router 10.10.112.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F1-LAB4
+ network 10.10.113.0 255.255.255.0
+ default-router 10.10.113.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F1-RESEARCH
+ network 10.10.114.0 255.255.255.0
+ default-router 10.10.114.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F1-DISPLAY
+ network 10.10.130.0 255.255.255.0
+ default-router 10.10.130.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F2-LAB1
+ network 10.10.210.0 255.255.255.0
+ default-router 10.10.210.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F2-LAB2
+ network 10.10.211.0 255.255.255.0
+ default-router 10.10.211.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F2-LAB3
+ network 10.10.212.0 255.255.255.0
+ default-router 10.10.212.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F2-LAB4
+ network 10.10.213.0 255.255.255.0
+ default-router 10.10.213.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F2-RESEARCH
+ network 10.10.214.0 255.255.255.0
+ default-router 10.10.214.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool F2-DISPLAY
+ network 10.10.230.0 255.255.255.0
+ default-router 10.10.230.1
+ dns-server 10.10.90.10
+exit
+ip dhcp pool VOICE
+ network 10.10.50.0 255.255.255.0
+ default-router 10.10.50.1
+ dns-server 10.10.90.10
+ option 150 ip 10.10.50.1
+exit
+telephony-service
+ max-ephones 30
+ max-dn 30
+ ip source-address 10.10.50.1 port 2000
+ auto assign 1 to 29
+exit
+ephone-dn 1
+ number 1001
+exit
+ephone-dn 2
+ number 1002
+exit
+ephone-dn 3
+ number 1003
+exit
+ephone-dn 4
+ number 1004
+exit
+ephone-dn 5
+ number 1005
+exit
+ephone-dn 6
+ number 1006
+exit
+ephone-dn 7
+ number 1007
+exit
+ephone-dn 8
+ number 1008
+exit
+ephone-dn 9
+ number 1009
+exit
+ephone-dn 10
+ number 1010
+exit
+ephone-dn 11
+ number 1011
+exit
+ephone-dn 12
+ number 1012
+exit
+ephone-dn 13
+ number 1013
+exit
+ephone-dn 14
+ number 1014
+exit
+ephone-dn 15
+ number 1015
+exit
+ephone-dn 16
+ number 1016
+exit
+ephone-dn 17
+ number 1017
+exit
+ephone-dn 18
+ number 1018
+exit
+ephone-dn 19
+ number 1019
+exit
+ephone-dn 20
+ number 1020
+exit
+ephone-dn 21
+ number 1021
+exit
+ephone-dn 22
+ number 1022
+exit
+ephone-dn 23
+ number 1023
+exit
+ephone-dn 24
+ number 1024
+exit
+ephone-dn 25
+ number 1025
+exit
+ephone-dn 26
+ number 1026
+exit
+ephone-dn 27
+ number 1027
+exit
+ephone-dn 28
+ number 1028
+exit
+ephone-dn 29
+ number 1029
+exit
+end
+write memory
