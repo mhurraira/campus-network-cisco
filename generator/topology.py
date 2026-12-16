@@ -6,7 +6,7 @@ from collections import OrderedDict
 LED_MODEL = "PC-PT"          # decided by Phase 0 probe
 LED_PORT = "FastEthernet0"
 PHONE_MODEL = "7960"
-PHONE_PORT = "Port 1"        # TBD by probe (PT 7960 network-facing port)
+PHONE_PORT = "Switch"        # confirmed by Phase 0 probe
 STEP_X = 300                 # canvas spacing, see PLAN 7.6
 FLOORS = ["F1", "F2"]
 

@@ -60,36 +60,36 @@ GF-FAC-SW2,FastEthernet0/18,GF-FAC19-PC2,FastEthernet0,straight
 GF-FAC-SW2,FastEthernet0/19,GF-FAC20-PC1,FastEthernet0,straight
 GF-FAC-SW2,FastEthernet0/20,GF-FAC20-PC2,FastEthernet0,straight
 GF-DIST,FastEthernet0/4,GF-VOC-SW1,GigabitEthernet0/1,cross
-GF-VOC-SW1,FastEthernet0/1,GF-CONF1-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/2,GF-CONF2-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/3,GF-DEAN1-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/4,GF-DEAN2-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/5,GF-DEAN3-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/6,GF-MEET1-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/7,GF-MEET2-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/8,GF-HOD-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/9,GF-DIR-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/10,GF-FAC01-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/11,GF-FAC02-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/12,GF-FAC03-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/13,GF-FAC04-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/14,GF-FAC05-TEL,Port 1,straight
-GF-VOC-SW1,FastEthernet0/15,GF-FAC06-TEL,Port 1,straight
+GF-VOC-SW1,FastEthernet0/1,GF-CONF1-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/2,GF-CONF2-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/3,GF-DEAN1-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/4,GF-DEAN2-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/5,GF-DEAN3-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/6,GF-MEET1-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/7,GF-MEET2-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/8,GF-HOD-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/9,GF-DIR-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/10,GF-FAC01-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/11,GF-FAC02-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/12,GF-FAC03-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/13,GF-FAC04-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/14,GF-FAC05-TEL,Switch,straight
+GF-VOC-SW1,FastEthernet0/15,GF-FAC06-TEL,Switch,straight
 GF-DIST,FastEthernet0/5,GF-VOC-SW2,GigabitEthernet0/1,cross
-GF-VOC-SW2,FastEthernet0/1,GF-FAC07-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/2,GF-FAC08-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/3,GF-FAC09-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/4,GF-FAC10-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/5,GF-FAC11-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/6,GF-FAC12-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/7,GF-FAC13-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/8,GF-FAC14-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/9,GF-FAC15-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/10,GF-FAC16-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/11,GF-FAC17-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/12,GF-FAC18-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/13,GF-FAC19-TEL,Port 1,straight
-GF-VOC-SW2,FastEthernet0/14,GF-FAC20-TEL,Port 1,straight
+GF-VOC-SW2,FastEthernet0/1,GF-FAC07-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/2,GF-FAC08-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/3,GF-FAC09-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/4,GF-FAC10-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/5,GF-FAC11-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/6,GF-FAC12-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/7,GF-FAC13-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/8,GF-FAC14-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/9,GF-FAC15-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/10,GF-FAC16-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/11,GF-FAC17-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/12,GF-FAC18-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/13,GF-FAC19-TEL,Switch,straight
+GF-VOC-SW2,FastEthernet0/14,GF-FAC20-TEL,Switch,straight
 CORE-MLS,GigabitEthernet0/1,F1-DIST,GigabitEthernet0/1,cross
 F1-DIST,FastEthernet0/1,F1-L1-SW1,GigabitEthernet0/1,cross
 F1-L1-SW1,FastEthernet0/1,F1-L1-PC01,FastEthernet0,straight

@@ -92,3 +92,9 @@
 - Result: ALL CHECKS PASSED: 449 PC, 29 tel, 37 LED, 2 srv, 1x2811, 6x3560-24PS, 29x2960-24TT, 553 devices, 553 links. Generated 23 scripts (scripts/), 35 configs (configs/), inventory CSVs. Hand-written scripts/00_probe.js added.
 - Error: validator first expected 551 links (my arithmetic error: 31 access uplinks incl. 2 voice 3560s, not 29). Correct = 553, validator fixed.
 - Next: P0.4 (PT sign-in by user, then probe)
+
+### P0-04 | 2026-12-16 14:47 | OK
+- Action: User signed in to PT 9.0.1. Installed and launched tools\Builder.pts (PTBuilder 2026.12.15.1) via UI Automation. Built tools\pt_ctrl.ps1 for UIA-driven script execution, Export, Save/SaveAs, Fast-Forward, and screenshots.
+- Command/Script: pt_ctrl.ps1 run 00_probe.js + 00_probe2.js + export + new
+- Result: All models confirmed (2811, 3560-24PS, 2960-24TT, PC-PT, Server-PT, 7960). Confirmed 7960 network port = 'Switch' (NOT 'Port 1'). Confirmed Fa<->Gi cross link works, 2811 initial setup dialog auto-handled by PTBuilder, multiline configureIosDevice works, configurePcIp static+DHCP works, canvas reaches (3999, 2800), Export reads back full topology+configs. Updated topology.py PHONE_PORT='Switch' and regenerated all scripts (ALL CHECKS PASSED). Cleared probe workspace.
+- Next: P2-01 (infrastructure devices + links)

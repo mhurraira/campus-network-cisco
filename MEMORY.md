@@ -5,9 +5,9 @@
 ---
 
 ## 1. Current state
-- **Status:** PLAN COMPLETE. EXECUTION NOT STARTED.
-- **Last completed step:** PLAN-05 (repo created)
-- **Next action:** Phase 0, step 0.1 (re-check the environment), then 0.2 (log assumptions), then 0.3 (ask the user's permission to download PTBuilder `Builder.pts`).
+- **Status:** EXECUTING. Phase 1 DONE (generator validated). Phase 0 probe BLOCKED on PT login (E-01).
+- **Last completed step:** P1-01 (generator + scripts + configs generated, git committed)
+- **Next action:** User signs in to PT (Cisco Packet Tracer Login window is open; PT launched OUTSIDE sandbox, process PacketTracer). Then P0.4: install tools\Builder.pts (Extensions > Scripting > Configure PT Script Modules > Add > Start), run scripts\00_probe.js, record facts in section 6, update generator constants (LED_MODEL, PHONE_PORT, STEP_X) in generator\topology.py, rerun build.py.
 - **Current .pkt:** none yet → will be `output\Campus_Network.pkt`
 - **Last checkpoint:** none
 - **Blockers:** none known. A possible blocker is the PT 9 sign-in screen (the user must sign in; never bypass it).
@@ -87,8 +87,8 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 
 ## 8. Phase checklist (tick as completed; mirror LOG.md)
 - [x] PLAN: Plan, log, memory, repo created (Opus)
-- [ ] P0: Preflight and probe
-- [ ] P1: Generator + validator pass
+- [ ] P0: Preflight and probe (downloaded Builder.pts; PT login pending)
+- [x] P1: Generator + validator pass
 - [ ] P2: Infrastructure devices + links
 - [ ] P3: Endpoints GF / F1 / F2
 - [ ] P4: IOS configuration
@@ -109,3 +109,9 @@ Build in Cisco Packet Tracer 9.0.1 a fully working campus network for one buildi
 - *Where do servers plug in?* Fx-DIST Fa0/24, VLAN 90.
 - *Lab LED ports?* L1-SW3 Fa0/3, L2-SW2 Fa0/17, L3-SW2 Fa0/7, L4-SW3 Fa0/5, RL1-SW Fa0/11, RL2-SW Fa0/21 → VLAN x30.
 - *What does the user test?* `output\Campus_Network.pkt` using `docs\TEST_GUIDE.md`.
+
+## 11. Execution-time notes (Sonnet)
+- Links total = 553 (31 access uplinks incl. 2 voice 3560s + 3 dist + 2 router + 517 endpoint links). PLAN math was right; validator corrected.
+- Script names differ slightly from PLAN 9.4: 03_ep_00..07 (endpoints, 70 per chunk), 21_dhcp_00..03, 30_harden_{core_router,gf,f1,f2}.js. Run order: 01,02,03_ep_*,10,11,12,13,20,21_*,(wait/ffwd),30_*.
+- Sandbox has an isolated desktop: screenshots/GUI control of PT only work with BypassSandbox:true. Screenshot helper: System.Drawing CopyFromScreen to scratch\shots\*.png (screen is 1280x720).
+- Constants still guesses: PHONE_PORT='Port 1', LED_MODEL='PC-PT'.
