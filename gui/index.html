@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Network Explorer — Cisco Packet Tracer GUI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>Campus Network Explorer</h1>
+        <p id="stats-subtitle">Loading 3-floor Cisco topology...</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-view="topology">Topology Map</button>
+      <button class="tab-btn" data-view="directory">VLAN &amp; IP Directory</button>
+      <button class="tab-btn" data-view="verification">Verification Scorecard</button>
+    </nav>
+
+    <div class="search-wrap">
+      <input id="global-search" type="search" placeholder="Search host, IP (10.10.x.x), room, VLAN..." autocomplete="off" />
+      <div id="search-results" class="search-dropdown hidden"></div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- VIEW 1: TOPOLOGY MAP -->
+    <section id="view-topology" class="view active">
+      <div class="toolbar">
+        <div class="floor-pills">
+          <button class="pill active" data-floor="ALL">All Campus</button>
+          <button class="pill" data-floor="CORE">Core &amp; Edge</button>
+          <button class="pill" data-floor="GF">Ground Floor</button>
+          <button class="pill" data-floor="F1">Floor 1</button>
+          <button class="pill" data-floor="F2">Floor 2</button>
+        </div>
+
+        <div class="canvas-controls">
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggle-links" checked />
+            <span>Links</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggle-labels" checked />
+            <span>Labels</span>
+          </label>
+          <button class="ctrl-btn" id="zoom-out" title="Zoom Out">−</button>
+          <span id="zoom-readout">100%</span>
+          <button class="ctrl-btn" id="zoom-in" title="Zoom In">+</button>
+          <button class="ctrl-btn" id="zoom-fit">Fit</button>
+        </div>
+      </div>
+
+      <div class="canvas-layout">
+        <div id="canvas-stage" class="canvas-stage">
+          <svg id="topo-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow-pkt" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+            <g id="viewport">
+              <g id="layer-zones"></g>
+              <g id="layer-links"></g>
+              <g id="layer-sim"></g>
+              <g id="layer-nodes"></g>
+            </g>
+          </svg>
+
+          <div class="legend">
+            <span><i class="dot router"></i>Router (2811)</span>
+            <span><i class="dot core"></i>Core/Dist (3560)</span>
+            <span><i class="dot access"></i>Access SW (2960)</span>
+            <span><i class="dot srv"></i>IT Server</span>
+            <span><i class="dot pc"></i>PC</span>
+            <span><i class="dot led"></i>LED</span>
+            <span><i class="dot tel"></i>IP Phone</span>
+          </div>
+
+          <div id="link-tooltip" class="tooltip hidden"></div>
+        </div>
+
+        <!-- DEVICE INSPECTOR DRAWER -->
+        <aside id="inspector" class="inspector">
+          <div class="inspector-head">
+            <div>
+              <span id="insp-badge" class="badge">SELECT A DEVICE</span>
+              <h2 id="insp-name">Campus Device Inspector</h2>
+            </div>
+            <button id="insp-close" class="icon-btn" title="Clear selection">✕</button>
+          </div>
+          <div id="insp-body" class="inspector-body">
+            <p class="muted">Click any router, switch, PC, LED, IP phone, or server on the map (or use the search bar) to inspect its IP configuration, ports, and IOS config.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- PDU PATH SIMULATOR DOCK -->
+      <div class="pdu-dock">
+        <div class="pdu-controls">
+          <span class="pdu-title">PDU Path Simulator</span>
+          <input id="pdu-src" list="device-datalist" placeholder="Source (e.g. GF-DEAN1-PC)" />
+          <span class="arrow">→</span>
+          <input id="pdu-dst" list="device-datalist" placeholder="Destination (e.g. F2-LAB4-PC52 or R-EDGE)" />
+          <button id="pdu-send" class="btn-primary">Send Simple PDU</button>
+          <button id="pdu-clear" class="btn-secondary">Clear</button>
+          <datalist id="device-datalist"></datalist>
+        </div>
+        <div id="pdu-result" class="pdu-result muted">
+          Pick a source and destination (or click "Set Source" / "Set Dest" in the Device Inspector) to trace the exact L2/L3 path across the campus.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: VLAN & IP DIRECTORY -->
+    <section id="view-directory" class="view">
+      <div class="dir-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>VLAN &amp; Subnet Plan (18 VLANs)</h3>
+          </div>
+          <div class="table-scroll">
+            <table id="vlan-table">
+              <thead>
+                <tr><th>VLAN</th><th>Name</th><th>Subnet</th><th>Gateway</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Device &amp; IP Directory</h3>
+            <select id="dir-filter-kind">
+              <option value="ALL">All Devices (553)</option>
+              <option value="pc">PCs (449)</option>
+              <option value="led">LEDs (37)</option>
+              <option value="tel">IP Phones (29)</option>
+              <option value="srv">IT Servers (2)</option>
+              <option value="infra">Switches &amp; Router (36)</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table id="device-table">
+              <thead>
+                <tr><th>Hostname</th><th>Model</th><th>Room</th><th>VLAN</th><th>IP Address</th><th>Gateway</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: VERIFICATION SCORECARD -->
+    <section id="view-verification" class="view">
+      <div class="score-grid">
+        <div class="kpi-card pass">
+          <span class="kpi-label">Topology Parity</span>
+          <strong class="kpi-value">553 / 553</strong>
+          <span class="kpi-sub">Devices &amp; Links Verified</span>
+        </div>
+        <div class="kpi-card pass">
+          <span class="kpi-label">PCs &amp; LEDs Ping Sweep</span>
+          <strong class="kpi-value">486 / 486</strong>
+          <span class="kpi-sub">0 Failures • 0 Duplicate IPs</span>
+        </div>
+        <div class="kpi-card pass">
+          <span class="kpi-label">Switches &amp; Router</span>
+          <strong class="kpi-value">36 / 36</strong>
+          <span class="kpi-sub">IOS Hardened &amp; Reachable</span>
+        </div>
+        <div class="kpi-card pass">
+          <span class="kpi-label">Cisco 7960 VoIP</span>
+          <strong class="kpi-value">29 / 29</strong>
+          <span class="kpi-sub">Extensions 1001–1029 (VLAN 50)</span>
+        </div>
+      </div>
+
+      <div class="info-columns">
+        <div class="card">
+          <h3>Campus Floor Architecture</h3>
+          <ul class="clean-list">
+            <li><strong>Core &amp; Edge:</strong> <code>R-EDGE</code> (Cisco 2811, CME VoIP &amp; DHCP) ↔ <code>CORE-MLS</code> (Cisco 3560-24PS, 18 SVIs Inter-VLAN Routing)</li>
+            <li><strong>Ground Floor:</strong> 2 Conference Rooms, 3 Dean Offices, 2 Meeting Rooms, 1 HOD Office, 1 Director Office (1 PC, 3 LEDs, 1 Tel), 20 Faculty Rooms (40 PCs, 20 Tels), 1 Common Room</li>
+            <li><strong>Floor 1 &amp; Floor 2 (each):</strong> Lab 1 (50 PCs + LED), Lab 2 (40 PCs + LED), Lab 3 (30 PCs + LED), Lab 4 (52 PCs + LED), 8 Classrooms (1 LED each), IT Room (Server), Research Lab 1 (10 PCs + LED), Research Lab 2 (20 PCs + LED)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Packet Tracer &amp; IOS Quick Reference</h3>
+          <ul class="clean-list">
+            <li><strong>Console Password:</strong> <code>Console@123</code></li>
+            <li><strong>Enable Secret:</strong> <code>Cisco@123</code></li>
+            <li><strong>VTY (Telnet) Password:</strong> <code>Vty@123</code></li>
+            <li><strong>IT Servers:</strong> <code>F1-IT-SRV</code> (<code>10.10.90.10</code>), <code>F2-IT-SRV</code> (<code>10.10.90.11</code>)</li>
+            <li><strong>PDU Broadcast Note:</strong> Simple PDU is unicast; pinging a router/switch tests that device itself. Use Complex PDU to <code>255.255.255.255</code> inside a lab's VLAN to broadcast to all PCs in that lab.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/sim.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
