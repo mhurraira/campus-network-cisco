@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 *.pyo
+.netlify/
 scratch/
 output/checkpoints/
 .DS_Store
