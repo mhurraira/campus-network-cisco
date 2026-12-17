@@ -8,6 +8,7 @@
     zones: [],
     deviceMap: new Map(),
     adj: new Map(),
+    configsCache: null,
     activeFloor: "ALL",
     selected: null,
     pan: { x: 20, y: 20, scale: 0.42 },
@@ -221,14 +222,23 @@
 
     if (["router", "core", "dist", "access"].includes(d.kind)) {
       try {
-        const res = await fetch(`/api/config/${encodeURIComponent(d.name)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.config) {
-            document.getElementById("cfg-container").innerHTML =
-              `<strong>IOS Running Config</strong><pre class="cfg-box"></pre>`;
-            document.querySelector("#cfg-container pre").textContent = data.config;
+        let cfgText = null;
+        if (state.configsCache && state.configsCache[d.name]) {
+          cfgText = state.configsCache[d.name];
+        } else {
+          const res = await fetch(`./data/configs.json`);
+          if (res.ok) {
+            state.configsCache = await res.json();
+            cfgText = state.configsCache[d.name] || null;
+          } else {
+            const apiRes = await fetch(`/api/config/${encodeURIComponent(d.name)}`);
+            if (apiRes.ok) cfgText = (await apiRes.json()).config;
           }
+        }
+        if (cfgText) {
+          document.getElementById("cfg-container").innerHTML =
+            `<strong>IOS Running Config</strong><pre class="cfg-box"></pre>`;
+          document.querySelector("#cfg-container pre").textContent = cfgText;
         }
       } catch {
         // Non-fatal if config file is unavailable
@@ -441,7 +451,8 @@
   }
 
   async function init() {
-    const res = await fetch("/api/topology");
+    let res = await fetch("./data/topology.json");
+    if (!res.ok) res = await fetch("/api/topology");
     const data = await res.json();
     state.devices = data.devices;
     state.links = data.links;
