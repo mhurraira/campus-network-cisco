@@ -185,3 +185,7 @@
 ### P9-03 | 2026-12-17 11:46 | OK
 - Action: Re-organized all 28 floor/room notes into clean, cable-free margins inside each box (scripts/42_clean_notes_and_clear_rects.js), cleared all old rectangles, and redrew all 28 color-coded Palette Dialog boxes with exact vertical alignment (offY=170.0) and generous padding around every device, label, and room note.
 - Result: Visually verified via scratch\shots\palette_final.png — every room and floor box encloses 100% of its devices and notes with clear visibility and zero overlap. Saved Campus_Network.pkt (495,005 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_palette.pkt.
+
+### P9-04 | 2026-12-17 12:03 | OK
+- Action: Spread all 553 devices into a spacious non-overlapping 105x95px grid (115x130px on Ground Floor offices) via scripts/43_spacious_layout.js (total canvas 8390x3550px) so every PC icon and hostname is clearly visible and easy to click. Re-aligned all 28 clean cable-free notes and redrew all 28 color-coded Palette Dialog boxes at exact 10.00% zoom calibration (scale=0.100000, offX=757.5, offY=296.0).
+- Result: Visually verified via scratch\shots\spacious_overview.png — zero clustering, zero overlap, pixel-exact box alignment across all 3 floors and 24 rooms. Saved Campus_Network.pkt (495,359 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_spacious.pkt.
