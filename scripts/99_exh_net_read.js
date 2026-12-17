@@ -1,0 +1,10 @@
+
+var net = ipc.network();
+var pairs = [["GF-DEAN1-PC", "R-EDGE", "10.10.255.1"], ["GF-DEAN2-PC", "CORE-MLS", "10.10.99.1"], ["GF-DEAN3-PC", "GF-DIST", "10.10.99.2"], ["GF-HOD-PC", "GF-ADM-SW", "10.10.99.11"], ["GF-DIR-PC", "GF-FAC-SW1", "10.10.99.12"], ["GF-FAC01-PC1", "GF-FAC-SW2", "10.10.99.13"], ["GF-FAC01-PC2", "GF-VOC-SW1", "10.10.99.14"], ["GF-FAC02-PC1", "GF-VOC-SW2", "10.10.99.15"], ["GF-FAC02-PC2", "F1-DIST", "10.10.99.3"], ["GF-FAC03-PC1", "F1-L1-SW1", "10.10.99.21"], ["GF-FAC03-PC2", "F1-L1-SW2", "10.10.99.22"], ["GF-FAC04-PC1", "F1-L1-SW3", "10.10.99.23"], ["GF-FAC04-PC2", "F1-L2-SW1", "10.10.99.24"], ["GF-FAC05-PC1", "F1-L2-SW2", "10.10.99.25"], ["GF-FAC05-PC2", "F1-L3-SW1", "10.10.99.26"], ["GF-FAC06-PC1", "F1-L3-SW2", "10.10.99.27"], ["GF-FAC06-PC2", "F1-L4-SW1", "10.10.99.28"], ["GF-FAC07-PC1", "F1-L4-SW2", "10.10.99.29"], ["GF-FAC07-PC2", "F1-L4-SW3", "10.10.99.30"], ["GF-FAC08-PC1", "F1-CLS-SW", "10.10.99.31"], ["GF-FAC08-PC2", "F1-RL1-SW", "10.10.99.32"], ["GF-FAC09-PC1", "F1-RL2-SW", "10.10.99.33"], ["GF-FAC09-PC2", "F2-DIST", "10.10.99.4"], ["GF-FAC10-PC1", "F2-L1-SW1", "10.10.99.41"], ["GF-FAC10-PC2", "F2-L1-SW2", "10.10.99.42"], ["GF-FAC11-PC1", "F2-L1-SW3", "10.10.99.43"], ["GF-FAC11-PC2", "F2-L2-SW1", "10.10.99.44"], ["GF-FAC12-PC1", "F2-L2-SW2", "10.10.99.45"], ["GF-FAC12-PC2", "F2-L3-SW1", "10.10.99.46"], ["GF-FAC13-PC1", "F2-L3-SW2", "10.10.99.47"], ["GF-FAC13-PC2", "F2-L4-SW1", "10.10.99.48"], ["GF-FAC14-PC1", "F2-L4-SW2", "10.10.99.49"], ["GF-FAC14-PC2", "F2-L4-SW3", "10.10.99.50"], ["GF-FAC15-PC1", "F2-CLS-SW", "10.10.99.51"], ["GF-FAC15-PC2", "F2-RL1-SW", "10.10.99.52"], ["GF-FAC16-PC1", "F2-RL2-SW", "10.10.99.53"]];
+var pass = 0, fail = [];
+for (var i = 0; i < pairs.length; i++) {
+    var out = net.getDevice(pairs[i][0]).getCommandLine().getOutput();
+    if (out.indexOf("Reply from " + pairs[i][2]) >= 0) pass++;
+    else fail.push(pairs[i][1] + "(" + pairs[i][2] + ")");
+}
+ipc.systemFileManager().writePlainTextToFile("C:/Users/Windows 10/.gemini/antigravity/scratch/campus-network-cisco/scratch/exh_net_res.txt", "INFRA_PASS=" + pass + "/" + pairs.length + " FAIL=" + fail.join(","));

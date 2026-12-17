@@ -1,0 +1,77 @@
+=== GF-FAC01-PC2 ip=0.0.0.0 mask=0.0.0.0 up=true dhcp=true ===
+ out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>ping -n 4 10.10.110.21
+
+Pinging 10.10.110.21 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+
+=== GF-FAC03-PC1 ip=10.10.20.25 mask=255.255.255.0 up=true dhcp=false ===
+ out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>ping -n 4 10.10.110.21
+
+Pinging 10.10.110.21 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+
+=== F1-L1-PC28 ip=10.10.110.48 mask=255.255.255.0 up=true dhcp=false ===
+med out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.10.24:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>ping -n 4 10.10.10.24
+
+Pinging 10.10.10.24 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+
+=== F2-L2-PC03 ip=0.0.0.0 mask=0.0.0.0 up=true dhcp=true ===
+
+
+C:\>ping -n 4 10.10.110.21
+
+Pinging 10.10.110.21 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>
+=== F2-RL1-PC02 ip=0.0.0.0 mask=0.0.0.0 up=true dhcp=true ===
+
+
+C:\>ping -n 4 10.10.110.21
+
+Pinging 10.10.110.21 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>

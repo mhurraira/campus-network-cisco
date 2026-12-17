@@ -1,0 +1,4 @@
+PORT_M: addIpv6Address, getDescription, getIpAddress, getIpMtu, getIpv6Address, getIpv6Addresses, getIpv6LinkLocal, getIpv6Mtu, getIpv6Multicast, getUnicastIpv6Address, getUnicastIpv6Prefix, hasIpv6Address, isDhcpClientOn, isInIpv6Multicast, isInboundIpv6FirewallOn, isIpv6AddressAutoConfig, isIpv6Enabled, isSetToDhcpv6, removeAllIpv6Addresses, removeIpv6Address, setDefaultGateway, setDescription, setDhcpClientFlag, setDnsServerIp, setInboundIpv6FirewallService, setIpMtu, setIpSubnetMask, setIpv6AddressAutoConfig, setIpv6Enabled, setIpv6LinkLocal, setIpv6Mtu, setv6DefaultGateway, setv6ServerIp, registerDelegate, unregisterDelegate
+GF-FAC03-PC1 ip=10.10.20.25 gw=n/a dhcp=false
+GF-FAC01-PC2 ip=0.0.0.0 gw=n/a dhcp=false
+F1-L1-PC28 ip=10.10.110.48 gw=n/a dhcp=false

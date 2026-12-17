@@ -1,0 +1,28 @@
+DUPS(0): 
+DHCP_STILL_ON(0): 
+=== GF-FAC03-PC1 ipconfig ===
+),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 1ms, Average = 0ms
+
+C:\>arp -d
+C:\>ping -n 4 10.10.90.10
+
+Pinging 10.10.90.10 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.10.90.10: bytes=32 time<1ms TTL=127
+Reply from 10.10.90.10: bytes=32 time<1ms TTL=127
+
+=== F1-L1-PC28 ipconfig ===
+
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>

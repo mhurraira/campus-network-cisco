@@ -193,3 +193,9 @@
 ### P9-05 | 2026-12-17 12:40 | OK
 - Action: Re-arranged the entire topology into a centered, compact 2-row-per-floor layout (scripts/44_centered_layout.js: x=480..4035, width=3555px) while keeping generous 95x90px PC spacing so every corner is easily scrollable and every PC icon is clearly clickable. Redrew all 28 color-coded Palette Dialog boxes at exact 10.00% zoom (scale=0.1, offX=758.5, offY=296.0). Verified live cross-floor connectivity (GF-FAC01-PC1 -> F1-L1-PC01, GF-DEAN1-PC -> F2-L1-PC01, GF-HOD-PC -> R-EDGE: all 0% loss). Tested ip directed-broadcast on CORE-MLS (not supported on PT 3560-24PS IOS).
 - Result: Visually verified via scratch\shots\centered_final.png. Saved Campus_Network.pkt (501,119 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_centered.pkt.
+
+### P9-06 | 2026-12-17 13:34 | OK
+- Action: Executed exhaustive live cross-floor ICMP ping sweep across ALL 486 PCs & LEDs (449 PCs + 37 LEDs) and ALL 36 network devices (1 router + 35 switches) from Ground Floor PCs.
+- Error: Sweep caught 25 stray hosts that still had DHCP=ON causing 5 duplicate IP conflicts and stale CORE-MLS ARP entries.
+- Fix: Disabled DHCP on all 25 hosts via direct Port IPC (setDhcpClientFlag(false)), assigned unique static IPs/masks/gateways/DNS, excluded .1-.100 on all 15 R-EDGE data VLAN pools, cleared CORE-MLS ARP cache, and re-verified.
+- Result: 486/486 PCs & LEDs PASS (FAIL=0), 2/2 IT servers PASS (488/488 total), 36/36 switches & router PASS, DUPS=0, DHCP_STILL_ON=0. Saved Campus_Network.pkt, output\Campus_Network.pkt, and output\checkpoints\Campus_P9_verified_100pct.pkt.
