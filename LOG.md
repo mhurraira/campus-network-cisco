@@ -181,3 +181,7 @@
 ### P9-02 | 2026-12-17 11:06 | OK
 - Action: Arranged Ground Floor rooms into distinct non-overlapping zones, added 28 floor/room labels (scripts/41_layout_gf_rooms.js), and drew 28 distinct color-coded Palette Dialog filled rectangles (tools/draw_all_palettes.ps1) covering Ground Floor, Floor 1, Floor 2, Core, and every individual room/lab/office/classroom.
 - Result: Visually verified via scratch\shots\palette_final.png. Saved Campus_Network.pkt (497,638 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_palette.pkt.
+
+### P9-03 | 2026-12-17 11:46 | OK
+- Action: Re-organized all 28 floor/room notes into clean, cable-free margins inside each box (scripts/42_clean_notes_and_clear_rects.js), cleared all old rectangles, and redrew all 28 color-coded Palette Dialog boxes with exact vertical alignment (offY=170.0) and generous padding around every device, label, and room note.
+- Result: Visually verified via scratch\shots\palette_final.png — every room and floor box encloses 100% of its devices and notes with clear visibility and zero overlap. Saved Campus_Network.pkt (495,005 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_palette.pkt.

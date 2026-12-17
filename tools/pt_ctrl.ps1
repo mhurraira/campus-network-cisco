@@ -72,8 +72,11 @@ function Ensure-Builder() {
         (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'Builder Code Editor'))
     )))
     Invoke-El $bce
-    Start-Sleep -Seconds 2
-    return (Find-Win 'CWebView')
+    Start-Sleep -Seconds 3
+    $wv = Find-Win 'CWebView'
+    $dl = (Get-Date).AddSeconds(10)
+    while ($wv -and (-not (Find-Btn $wv 'Clear')) -and ((Get-Date) -lt $dl)) { Start-Sleep -Milliseconds 400 }
+    return $wv
 }
 
 function Get-BuilderStatus($wv) {

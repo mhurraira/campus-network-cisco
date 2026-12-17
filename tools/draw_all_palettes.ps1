@@ -47,30 +47,8 @@ $pt = Find-Win 'CAppWindow'
 [DrawP]::SetForegroundWindow([IntPtr]$pt.Current.NativeWindowHandle) | Out-Null
 Start-Sleep -Milliseconds 300
 
-# 0. Dismiss any open #32770 confirmation dialog
-$msg = Find-Win '#32770'
-if ($msg) {
-    $yes = $msg.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'Yes')))
-    if ($yes) { Click-El $yes } else { [Windows.Forms.SendKeys]::SendWait('{ENTER}') }
-    Start-Sleep -Milliseconds 300
-}
-# 1. Remove the stray blue test rectangle using Delete tool at (700, 315)
-[Windows.Forms.SendKeys]::SendWait('{DEL}')
-Start-Sleep -Milliseconds 250
-[DrawP]::SetCursorPos(700, 315) | Out-Null
-Start-Sleep -Milliseconds 80
-[DrawP]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 30; [DrawP]::mouse_event(4,0,0,0,0)
-Start-Sleep -Milliseconds 300
-$msg2 = Find-Win '#32770'
-if ($msg2) {
-    $yes2 = $msg2.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'Yes')))
-    if ($yes2) { Click-El $yes2 } else { [Windows.Forms.SendKeys]::SendWait('{ENTER}') }
-    Start-Sleep -Milliseconds 300
-}
-[Windows.Forms.SendKeys]::SendWait('{ESC}')
-Start-Sleep -Milliseconds 250
-
-# 2. Open Palette Dialog (only click Draw Rectangle if not already open!) & dock at bottom-right (1420, 620)
+# Remove the stray Delete click block (we already cleared all old rects cleanly via IPC)
+# 2. Open Palette Dialog (only if not already open) & dock at bottom-right (1420, 620)
 $pd = Find-Win 'CPaletteDialog'
 if (-not $pd) {
     $toolsMenu = $pt.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.AndCondition(
@@ -131,50 +109,50 @@ function Set-FillHex($hex) {
     Start-Sleep -Milliseconds 180
 }
 
-# Exact calibrated transform for Zoom Out 8x on 1920x1080
+# Exact calibrated transform for fresh-open Zoom Out 8x on 1920x1080
 $scale = 0.2165
 $offX  = 524.0
-$offY  = 113.0
+$offY  = 170.0
 
-# 28 boxes: [Label, HexColor, x1, y1, x2, y2] — distinct, clearly visible colors for every floor & room!
+# 28 generously padded boxes: [Label, HexColor, x1, y1, x2, y2] — covers 100% of every device, label & room note!
 $boxes = @(
-    # Outer Floor Bands (3 distinct floor colors)
-    @('GROUND FLOOR BAND',    '#fff2cc',   10,  255, 2740,  735),
-    @('FLOOR 1 BAND',         '#d9f2e6',  -40, 1050, 3920, 1565),
-    @('FLOOR 2 BAND',         '#e2dcf7',  -40, 1950, 3920, 2465),
+    # Outer Floor Bands (3 distinct floor colors, generous padding on all 4 sides)
+    @('GROUND FLOOR BAND',    '#fff2cc',   10,  250, 2750,  810),
+    @('FLOOR 1 BAND',         '#d9f2e6',  -55, 1040, 3940, 1655),
+    @('FLOOR 2 BAND',         '#e2dcf7',  -55, 1940, 3940, 2555),
 
     # Core / Edge Zone
-    @('CORE & EDGE',          '#9ec5e8', 1760,  340, 2080,  420),
+    @('CORE & EDGE',          '#9ec5e8', 1830,   20, 2240,  225),
 
-    # Ground Floor Rooms (8 distinct room colors)
-    @('GF DEAN OFFICES',      '#ff9e8a',   40,  485,  295,  700),
-    @('GF HOD OFFICE',        '#ffc278',  320,  485,  515,  700),
-    @('GF DIRECTOR OFFICE',   '#ffe066',  540,  485,  805,  700),
-    @('GF CONFERENCE ROOMS',  '#f497b6',  830,  485, 1030,  700),
-    @('GF MEETING ROOMS',     '#cfa0e8', 1055,  485, 1255,  700),
-    @('GF COMMON ROOM',       '#b8e986', 1280,  485, 1445,  700),
-    @('GF FACULTY ROOMS',     '#8fd3f4', 1470,  405, 2085,  720),
-    @('GF VoIP TELEPHONY',    '#7ee8d8', 2105,  405, 2715,  720),
+    # Ground Floor Rooms (8 distinct room colors — covers PCs, LEDs, Phones, Switches & bottom room notes)
+    @('GF DEAN OFFICES',      '#ff9e8a',   40,  505,  295,  775),
+    @('GF HOD OFFICE',        '#ffc278',  320,  505,  525,  775),
+    @('GF DIRECTOR OFFICE',   '#ffe066',  545,  505,  810,  775),
+    @('GF CONFERENCE ROOMS',  '#f497b6',  830,  505, 1040,  775),
+    @('GF MEETING ROOMS',     '#cfa0e8', 1055,  505, 1265,  775),
+    @('GF COMMON ROOM',       '#b8e986', 1280,  505, 1450,  775),
+    @('GF FACULTY ROOMS',     '#8fd3f4', 1470,  420, 2085,  795),
+    @('GF VoIP TELEPHONY',    '#7ee8d8', 2105,  420, 2720,  795),
 
-    # Floor 1 Rooms (8 distinct room colors)
-    @('F1 IT ROOM',           '#b0c4de', 1810, 1060, 2290, 1175),
-    @('F1 LAB 1',             '#99ccff',  -25, 1200,  765, 1540),
-    @('F1 LAB 2',             '#b3b3ff',  870, 1200, 1475, 1540),
-    @('F1 LAB 3',             '#ffbb99', 1485, 1200, 2075, 1540),
-    @('F1 LAB 4',             '#ff99c2', 2085, 1200, 2945, 1540),
-    @('F1 CLASSROOMS 1-8',    '#ffeb80', 2965, 1200, 3270, 1455),
-    @('F1 RESEARCH LAB 1',    '#80e5ff', 3285, 1200, 3570, 1455),
-    @('F1 RESEARCH LAB 2',    '#85e0a3', 3585, 1200, 3895, 1540),
+    # Floor 1 Rooms (8 distinct room colors — covers switches, all PC/LED rows & cable-free bottom room notes)
+    @('F1 IT ROOM',           '#b0c4de', 1835, 1060, 2540, 1185),
+    @('F1 LAB 1',             '#99ccff',  -35, 1220,  775, 1625),
+    @('F1 LAB 2',             '#b3b3ff',  860, 1220, 1475, 1625),
+    @('F1 LAB 3',             '#ffbb99', 1485, 1220, 2075, 1625),
+    @('F1 LAB 4',             '#ff99c2', 2085, 1220, 2945, 1625),
+    @('F1 CLASSROOMS 1-8',    '#ffeb80', 2960, 1220, 3275, 1545),
+    @('F1 RESEARCH LAB 1',    '#80e5ff', 3285, 1220, 3575, 1545),
+    @('F1 RESEARCH LAB 2',    '#85e0a3', 3585, 1220, 3915, 1625),
 
-    # Floor 2 Rooms (8 distinct room colors)
-    @('F2 IT ROOM',           '#c2c2d6', 1810, 1960, 2290, 2075),
-    @('F2 LAB 1',             '#80d4f0',  -25, 2100,  765, 2440),
-    @('F2 LAB 2',             '#d699f0',  870, 2100, 1475, 2440),
-    @('F2 LAB 3',             '#ffcc80', 1485, 2100, 2075, 2440),
-    @('F2 LAB 4',             '#ffa399', 2085, 2100, 2945, 2440),
-    @('F2 CLASSROOMS 1-8',    '#d4f080', 2965, 2100, 3270, 2355),
-    @('F2 RESEARCH LAB 1',    '#7ce8cf', 3285, 2100, 3570, 2355),
-    @('F2 RESEARCH LAB 2',    '#9ed998', 3585, 2100, 3895, 2440)
+    # Floor 2 Rooms (8 distinct room colors — covers switches, all PC/LED rows & cable-free bottom room notes)
+    @('F2 IT ROOM',           '#c2c2d6', 1835, 1960, 2540, 2085),
+    @('F2 LAB 1',             '#80d4f0',  -35, 2120,  775, 2525),
+    @('F2 LAB 2',             '#d699f0',  860, 2120, 1475, 2525),
+    @('F2 LAB 3',             '#ffcc80', 1485, 2120, 2075, 2525),
+    @('F2 LAB 4',             '#ffa399', 2085, 2120, 2945, 2525),
+    @('F2 CLASSROOMS 1-8',    '#d4f080', 2960, 2120, 3275, 2445),
+    @('F2 RESEARCH LAB 1',    '#7ce8cf', 3285, 2120, 3575, 2445),
+    @('F2 RESEARCH LAB 2',    '#9ed998', 3585, 2120, 3915, 2525)
 )
 
 foreach ($b in $boxes) {
