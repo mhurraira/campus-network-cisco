@@ -34,7 +34,6 @@
     pduSrc: document.getElementById("pdu-src"),
     pduDst: document.getElementById("pdu-dst"),
     pduResult: document.getElementById("pdu-result"),
-    datalist: document.getElementById("device-datalist"),
   };
 
   const KIND_STYLE = {
@@ -280,11 +279,39 @@
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
   }
 
+  function populatePduSelects() {
+    const natSort = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true });
+    const groups = [
+      { label: "Root & Core Routers (Forwards to ALL Devices)", items: state.devices.filter((d) => d.kind === "router" || d.kind === "core").sort(natSort) },
+      { label: "Distribution & Access Switches", items: state.devices.filter((d) => d.kind === "dist" || d.kind === "access").sort(natSort) },
+      { label: "IT Servers", items: state.devices.filter((d) => d.kind === "srv").sort(natSort) },
+      { label: "Ground Floor — PCs", items: state.devices.filter((d) => d.floor === "GF" && d.kind === "pc").sort(natSort) },
+      { label: "Ground Floor — LEDs & IP Phones", items: state.devices.filter((d) => d.floor === "GF" && (d.kind === "led" || d.kind === "tel")).sort(natSort) },
+      { label: "Floor 1 — All Lab & Research PCs", items: state.devices.filter((d) => d.floor === "F1" && d.kind === "pc").sort(natSort) },
+      { label: "Floor 1 — Classroom & Lab LEDs", items: state.devices.filter((d) => d.floor === "F1" && d.kind === "led").sort(natSort) },
+      { label: "Floor 2 — All Lab & Research PCs", items: state.devices.filter((d) => d.floor === "F2" && d.kind === "pc").sort(natSort) },
+      { label: "Floor 2 — Classroom & Lab LEDs", items: state.devices.filter((d) => d.floor === "F2" && d.kind === "led").sort(natSort) },
+    ];
+
+    const html = groups.map((g) => {
+      const opts = g.items.map((d) => {
+        const suffix = d.name === "R-EDGE" ? " [Root Router → Broadcast ALL]" : ` (${d.ip})`;
+        return `<option value="${d.name}">${d.name}${suffix}</option>`;
+      }).join("");
+      return `<optgroup label="${g.label} (${g.items.length})">${opts}</optgroup>`;
+    }).join("");
+
+    els.pduSrc.innerHTML = html;
+    els.pduDst.innerHTML = html;
+    els.pduSrc.value = "GF-DEAN1-PC";
+    els.pduDst.value = "R-EDGE";
+  }
+
   function runPduSim() {
     const srcName = els.pduSrc.value.trim();
     const dstName = els.pduDst.value.trim();
     if (!state.deviceMap.has(srcName) || !state.deviceMap.has(dstName)) {
-      els.pduResult.innerHTML = `<span style="color:var(--danger)">Enter valid source and destination hostnames from the campus topology.</span>`;
+      els.pduResult.innerHTML = `<span style="color:var(--danger)">Select valid source and destination devices from the dropdowns.</span>`;
       return;
     }
 
@@ -294,9 +321,36 @@
       return;
     }
 
-    window.CampusSim.animatePath(els.layerSim, path, state.deviceMap);
     const srcDev = state.deviceMap.get(srcName);
     const dstDev = state.deviceMap.get(dstName);
+
+    // Root/Main router destination: forward/broadcast to every router, switch, and PC across all 3 floors
+    if (dstName === "R-EDGE" || dstName === "CORE-MLS") {
+      if (state.activeFloor !== "ALL") setFloor("ALL");
+      const visibleSet = new Set(state.devices.filter((d) => isVisibleFloor(d.floor)).map((d) => d.name));
+      const tree = window.CampusSim.buildBroadcastTree(state.adj, dstName);
+      window.CampusSim.animateBroadcast(els.layerSim, path, tree, state.deviceMap, visibleSet);
+
+      const reachedDevs = [...tree.reached].map((n) => state.deviceMap.get(n)).filter(Boolean);
+      const counts = {
+        routers: reachedDevs.filter((d) => d.kind === "router").length,
+        switches: reachedDevs.filter((d) => d.kind === "core" || d.kind === "dist" || d.kind === "access").length,
+        pcs: reachedDevs.filter((d) => d.kind === "pc").length,
+        leds: reachedDevs.filter((d) => d.kind === "led").length,
+        phones: reachedDevs.filter((d) => d.kind === "tel").length,
+        servers: reachedDevs.filter((d) => d.kind === "srv").length,
+      };
+      const uplinkHtml = path.map((s) => `<span class="hop-chip">${s.node}</span>`).join(" → ");
+
+      els.pduResult.innerHTML = `
+        <span class="status-pass">ROOT BROADCAST FORWARDED (${tree.reached.size} / ${state.devices.length} devices)</span>
+        <span>${srcName} → ${dstName} → ALL: ${counts.routers} Router, ${counts.switches} Switches, ${counts.pcs} PCs, ${counts.leds} LEDs, ${counts.phones} Phones, ${counts.servers} Servers</span>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">Uplink: ${uplinkHtml} → <span class="hop-chip">ALL 3 FLOORS (${tree.maxDepth} fan-out waves)</span></div>
+      `;
+      return;
+    }
+
+    window.CampusSim.animatePath(els.layerSim, path, state.deviceMap);
     const crossesL3 = path.some((s) => s.node === "CORE-MLS" || s.node === "R-EDGE");
     const hopsHtml = path.map((s) => `<span class="hop-chip">${s.node}</span>`).join(" → ");
 
@@ -399,11 +453,7 @@
     els.subtitle.textContent =
       `${data.stats.total_devices} Devices • ${data.stats.total_links} Links • ${data.stats.total_vlans} VLANs • 100% Verified`;
 
-    els.datalist.innerHTML = data.devices.map((d) => `<option value="${d.name}">`).join("");
-
-    // Pre-populate a helpful cross-floor example
-    els.pduSrc.value = "GF-DEAN1-PC";
-    els.pduDst.value = "F2-LAB4-PC52";
+    populatePduSelects();
 
     bindEvents();
     renderCanvas();

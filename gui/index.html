@@ -104,15 +104,14 @@
       <div class="pdu-dock">
         <div class="pdu-controls">
           <span class="pdu-title">PDU Path Simulator</span>
-          <input id="pdu-src" list="device-datalist" placeholder="Source (e.g. GF-DEAN1-PC)" />
+          <select id="pdu-src" aria-label="PDU Source Device"></select>
           <span class="arrow">→</span>
-          <input id="pdu-dst" list="device-datalist" placeholder="Destination (e.g. F2-LAB4-PC52 or R-EDGE)" />
+          <select id="pdu-dst" aria-label="PDU Destination Device"></select>
           <button id="pdu-send" class="btn-primary">Send Simple PDU</button>
           <button id="pdu-clear" class="btn-secondary">Clear</button>
-          <datalist id="device-datalist"></datalist>
         </div>
         <div id="pdu-result" class="pdu-result muted">
-          Pick a source and destination (or click "Set Source" / "Set Dest" in the Device Inspector) to trace the exact L2/L3 path across the campus.
+          Select any Source and Destination (all 553 devices &amp; 449 PCs available). Sending to <code>R-EDGE</code> (Root Router) forwards the PDU to every router, switch, and PC across all 3 floors.
         </div>
       </div>
     </section>
