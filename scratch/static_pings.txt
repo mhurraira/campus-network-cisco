@@ -1,0 +1,33 @@
+=== F1-L1-PC01 -> GF-DEAN1-PC (10.10.10.21) ===
+:
+
+Reply from 10.10.10.21: bytes=32 time=466ms TTL=127
+Reply from 10.10.10.21: bytes=32 time<1ms TTL=127
+Reply from 10.10.10.21: bytes=32 time<1ms TTL=127
+Reply from 10.10.10.21: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.10.21:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 466ms, Average = 116ms
+
+C:\>
+=== F2-L4-PC52 -> F1-L1-PC01 (10.10.110.21) ===
+ply from 10.10.110.21: bytes=32 time=494ms TTL=127
+Reply from 10.10.110.21: bytes=32 time<1ms TTL=127
+Reply from 10.10.110.21: bytes=32 time=1ms TTL=127
+Reply from 10.10.110.21: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 494ms, Average = 123ms
+
+C:\>
+=== GF-DEAN1-PC -> F2-L4-PC52 (10.10.213.72) ===
+
+Cisco Packet Tracer PC Command Line 1.0
+C:\>ping -n 4 10.10.213.72
+
+Pinging 10.10.213.72 with 32 bytes of data:
+

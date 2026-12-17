@@ -171,3 +171,9 @@
 | T-14 | PASS | Management VLAN 99 pings 0% loss (10.10.99.2, .3, .4, .31, .53) |
 | T-15 | PASS | NVRAM startup-config verified (9/9 sampled devices have enable secret saved); pkt=459,610 bytes |
 | T-16 | PASS | Export verified: TOPOLOGY_EXACT_MATCH=PASS, ALL 36 IOS CONFIGS VERIFIED: PASS |
+
+### P8-02 | 2026-12-17 09:27 | FIXED
+- Action: User reported Add Simple PDU showing 'no functional port' on destination PC after reopening Campus_Network.pkt.
+- Error: Packet Tracer clears runtime DHCP leases on file reopen; all 486 PCs/LEDs simultaneously broadcast DHCP Discovers on boot, overflowing the 2811 router input queue (~15 packets) and leaving PCs at 0.0.0.0/APIPA.
+- Fix: Generated deterministic persistent static IPv4 assignments (exact VLAN subnet + mask + gateway) for all 486 PCs & LEDs (scripts/28_static_0..3.js + inventory/host_static_ips.csv), while retaining all 16 DHCP pools on R-EDGE for phones and any new devices. Fixed 3 stragglers (GF-FAC11-PC1, GF-FAC17-PC1, F1-L1-PC07) to reach 488/488. Saved Campus_Network.pkt and output\Campus_Network.pkt.
+- Result: 488/488 data hosts have persistent 10.10.x.x IPs that survive file reopen immediately; verified 0% loss cross-floor pings (F1-L1-PC01 -> GF-DEAN1-PC, F2-L4-PC52 -> F1-L1-PC01).
