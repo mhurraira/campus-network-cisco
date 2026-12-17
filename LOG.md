@@ -177,3 +177,7 @@
 - Error: Packet Tracer clears runtime DHCP leases on file reopen; all 486 PCs/LEDs simultaneously broadcast DHCP Discovers on boot, overflowing the 2811 router input queue (~15 packets) and leaving PCs at 0.0.0.0/APIPA.
 - Fix: Generated deterministic persistent static IPv4 assignments (exact VLAN subnet + mask + gateway) for all 486 PCs & LEDs (scripts/28_static_0..3.js + inventory/host_static_ips.csv), while retaining all 16 DHCP pools on R-EDGE for phones and any new devices. Fixed 3 stragglers (GF-FAC11-PC1, GF-FAC17-PC1, F1-L1-PC07) to reach 488/488. Saved Campus_Network.pkt and output\Campus_Network.pkt.
 - Result: 488/488 data hosts have persistent 10.10.x.x IPs that survive file reopen immediately; verified 0% loss cross-floor pings (F1-L1-PC01 -> GF-DEAN1-PC, F2-L4-PC52 -> F1-L1-PC01).
+
+### P9-02 | 2026-12-17 11:06 | OK
+- Action: Arranged Ground Floor rooms into distinct non-overlapping zones, added 28 floor/room labels (scripts/41_layout_gf_rooms.js), and drew 28 distinct color-coded Palette Dialog filled rectangles (tools/draw_all_palettes.ps1) covering Ground Floor, Floor 1, Floor 2, Core, and every individual room/lab/office/classroom.
+- Result: Visually verified via scratch\shots\palette_final.png. Saved Campus_Network.pkt (497,638 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_palette.pkt.

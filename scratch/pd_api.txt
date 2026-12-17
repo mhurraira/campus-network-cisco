@@ -1,0 +1,8 @@
+LW.drawCircle
+LW.drawLine
+LW.getCanvasEllipseIds
+LW.getCanvasPolygonIds
+LW.getCanvasRectIds
+LW.getEllipseItemData
+LW.getPolygonItemData
+LW.getRectItemData

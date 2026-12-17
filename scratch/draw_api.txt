@@ -1,0 +1,11 @@
+APP.getActiveWorkspace
+APP.getNetworkComponentBox
+APP.getPaletteDialog
+APP.listDirectory
+APP.setWindowGeometry
+WS.getGeoView
+WS.getRackView
+WS.isGeoView
+WS.isLogicalView
+WS.isRackView
+addNote(x,y,z,txt) -> {5bde1284-3aae-403f-aafd-3132ae29e3d6}

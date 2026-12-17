@@ -1,0 +1,3 @@
+MOVE_METHODS: DEV.getCenterXCoordinate, DEV.getCenterYCoordinate, DEV.getXCoordinate, DEV.getYCoordinate, DEV.moveByInPhysicalWS, DEV.moveToLocInPhysicalWS, DEV.moveToLocation, DEV.moveToLocationCentered, DEV.removeCustomVar, DEV.removeModule, DEV.removeUserDesktopApp, LW.moveCanvasItemBy, LW.moveItemToCluster, LW.moveRemoteNetwork, LW.removeCanvasItem, LW.removeCluster, LW.removeDevice, LW.removeRemoteNetwork, LW.removeTextPopup, LW.setCanvasItemRealPos
+GF-DEAN1-PC realX=-9999999
+ADDED_NOTES=23
