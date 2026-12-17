@@ -1,0 +1,38 @@
+=== GF-FAC01-PC1 -> F1-L1-PC01 (10.10.110.21) ===
+Reply from 10.10.110.21: bytes=32 time=27ms TTL=127
+Reply from 10.10.110.21: bytes=32 time=82ms TTL=127
+Reply from 10.10.110.21: bytes=32 time=1ms TTL=127
+Reply from 10.10.110.21: bytes=32 time=1ms TTL=127
+
+Ping statistics for 10.10.110.21:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 1ms, Maximum = 82ms, Average = 27ms
+
+C:\>
+=== GF-DEAN1-PC -> F2-L1-PC01 (10.10.210.21) ===
+Reply from 10.10.210.21: bytes=32 time=26ms TTL=127
+Reply from 10.10.210.21: bytes=32 time=84ms TTL=127
+Reply from 10.10.210.21: bytes=32 time<1ms TTL=127
+Reply from 10.10.210.21: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.10.210.21:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 84ms, Average = 27ms
+
+C:\>
+=== GF-HOD-PC -> R-EDGE (10.10.255.1) ===
+ta:
+
+Reply from 10.10.255.1: bytes=32 time=25ms TTL=254
+Reply from 10.10.255.1: bytes=32 time=20ms TTL=254
+Reply from 10.10.255.1: bytes=32 time<1ms TTL=254
+Reply from 10.10.255.1: bytes=32 time<1ms TTL=254
+
+Ping statistics for 10.10.255.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 25ms, Average = 11ms
+
+C:\>

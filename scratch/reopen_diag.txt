@@ -1,0 +1,41 @@
+DEV GF-FAC01-PC1 ip=10.10.20.21 mask=255.255.255.0 up=true
+DEV GF-DEAN1-PC ip=10.10.10.26 mask=255.255.255.0 up=true
+DEV GF-HOD-PC ip=10.10.10.24 mask=255.255.255.0 up=true
+DEV F1-L1-PC01 ip=10.10.110.21 mask=255.255.255.0 up=true
+DEV F1-L2-PC01 ip=10.10.111.21 mask=255.255.255.0 up=true
+DEV F2-L1-PC01 ip=10.10.210.21 mask=255.255.255.0 up=true
+DEV F2-L4-PC52 ip=10.10.213.72 mask=255.255.255.0 up=true
+DEV F1-IT-SRV ip=10.10.90.10 mask=255.255.255.0 up=true
+=== CORE-MLS ip routing & Vlan10/20/110/210 ===
+show ip interface Vlan20 | include line protocol|Internet address
+Vlan20 is up, line protocol is up
+  Internet address is 10.10.20.1/24
+CORE-MLS#
+show ip interface Vlan110 | include line protocol|Internet address
+Vlan110 is up, line protocol is up
+  Internet address is 10.10.110.1/24
+CORE-MLS#
+show ip route | include C |S 
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+C       10.10.10.0/24 is directly connected, Vlan10
+C       10.10.20.0/24 is directly connected, Vlan20
+C       10.10.30.0/24 is directly connected, Vlan30
+S       10.10.50.0/24 [1/0] via 10.10.255.1
+C       10.10.90.0/24 is directly connected, Vlan90
+C       10.10.99.0/24 is directly connected, Vlan99
+C       10.10.110.0/24 is directly connected, Vlan110
+C       10.10.111.0/24 is directly connected, Vlan111
+C       10.10.112.0/24 is directly connected, Vlan112
+C       10.10.113.0/24 is directly connected, Vlan113
+C       10.10.114.0/24 is directly connected, Vlan114
+C       10.10.130.0/24 is directly connected, Vlan130
+C       10.10.210.0/24 is directly connected, Vlan210
+C       10.10.211.0/24 is directly connected, Vlan211
+C       10.10.212.0/24 is directly connected, Vlan212
+C       10.10.213.0/24 is directly connected, Vlan213
+C       10.10.214.0/24 is directly connected, Vlan214
+ --More-- 

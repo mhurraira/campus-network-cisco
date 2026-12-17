@@ -1,0 +1,95 @@
+interface Vlan10
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan20
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan30
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan110
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan111
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan112
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan113
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan114
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan130
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan210
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan211
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan212
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan213
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan214
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#interface Vlan230
+CORE-MLS(config-if)#ip directed-broadcast
+                       ^
+% Invalid input detected at '^' marker.
+	
+CORE-MLS(config-if)#exit
+CORE-MLS(config)#end
+CORE-MLS#write memory
+Building configuration...
+[OK]
+CORE-MLS#

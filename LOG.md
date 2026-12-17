@@ -189,3 +189,7 @@
 ### P9-04 | 2026-12-17 12:03 | OK
 - Action: Spread all 553 devices into a spacious non-overlapping 105x95px grid (115x130px on Ground Floor offices) via scripts/43_spacious_layout.js (total canvas 8390x3550px) so every PC icon and hostname is clearly visible and easy to click. Re-aligned all 28 clean cable-free notes and redrew all 28 color-coded Palette Dialog boxes at exact 10.00% zoom calibration (scale=0.100000, offX=757.5, offY=296.0).
 - Result: Visually verified via scratch\shots\spacious_overview.png — zero clustering, zero overlap, pixel-exact box alignment across all 3 floors and 24 rooms. Saved Campus_Network.pkt (495,359 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_spacious.pkt.
+
+### P9-05 | 2026-12-17 12:40 | OK
+- Action: Re-arranged the entire topology into a centered, compact 2-row-per-floor layout (scripts/44_centered_layout.js: x=480..4035, width=3555px) while keeping generous 95x90px PC spacing so every corner is easily scrollable and every PC icon is clearly clickable. Redrew all 28 color-coded Palette Dialog boxes at exact 10.00% zoom (scale=0.1, offX=758.5, offY=296.0). Verified live cross-floor connectivity (GF-FAC01-PC1 -> F1-L1-PC01, GF-DEAN1-PC -> F2-L1-PC01, GF-HOD-PC -> R-EDGE: all 0% loss). Tested ip directed-broadcast on CORE-MLS (not supported on PT 3560-24PS IOS).
+- Result: Visually verified via scratch\shots\centered_final.png. Saved Campus_Network.pkt (501,119 bytes), output\Campus_Network.pkt, and output\checkpoints\Campus_P9_centered.pkt.
